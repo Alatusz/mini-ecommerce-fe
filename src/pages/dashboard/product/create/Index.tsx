@@ -161,7 +161,7 @@ export default function DashboardProductCreatePage() {
                   control={control}
                   render={({ field, fieldState }) => (
                     <FormField
-                      label="Price ($)"
+                      label="Price (฿)"
                       htmlFor="prod-price"
                       required
                       error={fieldState.error?.message}

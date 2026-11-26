@@ -33,7 +33,7 @@ export function TopProductsCard({ data = [] }: TopProductsCardProps) {
               </p>
             </div>
             <span className="shrink-0 text-sm font-semibold tabular-nums">
-              ${product.revenue.toLocaleString()}
+              ฿{product.revenue.toLocaleString()}
             </span>
           </div>
         ))}
