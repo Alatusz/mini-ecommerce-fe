@@ -50,7 +50,8 @@
       "shipping": "อัตราค่าจัดส่ง",
       "notifications": "การแจ้งเตือน",
       "viewStorefront": "ไปหน้าเว็บไซต์",
-      "settings": "ตั้งค่าระบบ"
+      "settings": "ตั้งค่าระบบ",
+      "cms": "จัดการเนื้อหา (CMS)"
     }
   },
   "navbar": {
@@ -78,7 +79,8 @@
       "inventory": "คลังสินค้าและสต็อก",
       "shipping": "อัตราค่าจัดส่ง",
       "notifications": "การแจ้งเตือนระบบ",
-      "settings": "ตั้งค่าระบบร้านค้า"
+      "settings": "ตั้งค่าระบบร้านค้า",
+      "cms": "จัดการเนื้อหา (CMS)"
     },
     "breadcrumbs": {
       "editOrder": "แก้ไขคำสั่งซื้อ",

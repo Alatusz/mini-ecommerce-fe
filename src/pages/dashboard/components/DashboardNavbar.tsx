@@ -79,6 +79,10 @@ export function DashboardNavbar({
       activeMenu = "shipping"
     } else if (location.pathname.startsWith("/dashboard/user-management")) {
       activeMenu = "customers"
+    } else if (location.pathname.startsWith("/dashboard/settings/cms")) {
+      activeMenu = "cms"
+    } else if (location.pathname.startsWith("/dashboard/settings")) {
+      activeMenu = "settings"
     } else {
       activeMenu = "dashboard"
     }
@@ -232,6 +236,18 @@ export function DashboardNavbar({
                 <BreadcrumbSeparator />
                 <BreadcrumbItem>
                   <BreadcrumbPage>{n.breadcrumbs.editCoupon}</BreadcrumbPage>
+                </BreadcrumbItem>
+              </>
+            ) : location.pathname.startsWith("/dashboard/settings/cms") ? (
+              <>
+                <BreadcrumbItem>
+                  <BreadcrumbLink render={<Link to="/dashboard/settings" />}>
+                    {n.titles.settings}
+                  </BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator />
+                <BreadcrumbItem>
+                  <BreadcrumbPage>{n.titles.cms}</BreadcrumbPage>
                 </BreadcrumbItem>
               </>
             ) : (

@@ -1,20 +1,32 @@
 import apiClient from "@/config/axios.config"
 
+export type CmsType = "text" | "link" | "img"
+
 export interface ICmsItem {
   id?: string
+  groupKey: string
+  key: string
   labelTh: string
   labelEn: string
-  type: "text" | "link"
+  type: CmsType
   url?: string | null
-  sortOrder?: number
+  image?: string | null
+  updatedAt?: string
 }
 
-export const getCmsService = async () => {
-  const response = await apiClient.get("/cms")
+export type PatchCmsPayload = Partial<
+  Omit<ICmsItem, "id" | "key" | "updatedAt">
+>
+
+export const getCmsService = async (groupKey?: string) => {
+  const response = await apiClient.get("/cms", {
+    params: groupKey ? { groupKey } : undefined,
+  })
   return response.data
 }
 
-export const updateCmsService = async (items: ICmsItem[]) => {
-  const response = await apiClient.put("/cms", { items })
+export const patchCmsService = async (key: string, data: PatchCmsPayload) => {
+  const response = await apiClient.patch(`/cms/${key}`, data)
+  
   return response.data
 }

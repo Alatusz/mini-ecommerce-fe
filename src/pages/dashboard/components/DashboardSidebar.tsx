@@ -1,3 +1,4 @@
+import { useState } from "react"
 import { Link, useLocation } from "react-router-dom"
 import {
   LayoutDashboard,
@@ -14,6 +15,8 @@ import {
   Bell,
   Settings,
   Store,
+  ChevronRight,
+  FileText,
 } from "lucide-react"
 
 import Logo from "@/assets/alatusz-logo.svg"
@@ -28,6 +31,9 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  SidebarMenuSub,
+  SidebarMenuSubButton,
+  SidebarMenuSubItem,
   SidebarRail,
   SidebarSeparator,
 } from "@/components/ui/sidebar"
@@ -44,6 +50,9 @@ export function DashboardSidebar({
   const location = useLocation()
   const { dict } = useLanguage()
   const s = dict.sidebar
+  const [isSettingsOpen, setIsSettingsOpen] = useState(() =>
+    location.pathname.startsWith("/dashboard/settings")
+  )
 
   // Derive active menu from URL path if not explicitly provided
   let activeMenu = propActiveMenu
@@ -65,6 +74,8 @@ export function DashboardSidebar({
       activeMenu = "shipping"
     } else if (location.pathname.startsWith("/dashboard/user-management")) {
       activeMenu = "customers"
+    } else if (location.pathname.startsWith("/dashboard/settings/cms")) {
+      activeMenu = "cms"
     } else if (location.pathname.startsWith("/dashboard/settings")) {
       activeMenu = "settings"
     } else {
@@ -301,17 +312,45 @@ export function DashboardSidebar({
               </SidebarMenuItem>
 
               <SidebarMenuItem>
-                <Link to="/dashboard/settings" className="w-full">
-                  <SidebarMenuButton
-                    isActive={activeMenu === "settings"}
-                    onClick={() => setActiveMenu?.("settings")}
-                    tooltip={s.items.settings}
-                    className="cursor-pointer"
-                  >
-                    <Settings className="size-4" />
-                    <span>{s.items.settings}</span>
-                  </SidebarMenuButton>
-                </Link>
+                <SidebarMenuButton
+                  isActive={activeMenu === "settings" || activeMenu === "cms"}
+                  onClick={() => setIsSettingsOpen((prev) => !prev)}
+                  tooltip={s.items.settings}
+                  className="cursor-pointer"
+                  aria-expanded={isSettingsOpen}
+                >
+                  <Settings className="size-4" />
+                  <span>{s.items.settings}</span>
+                  <ChevronRight
+                    className={`ml-auto size-4 transition-transform duration-200 ${
+                      isSettingsOpen ? "rotate-90" : ""
+                    }`}
+                  />
+                </SidebarMenuButton>
+
+                {isSettingsOpen && (
+                  <SidebarMenuSub>
+                    <SidebarMenuSubItem>
+                      <SidebarMenuSubButton
+                        isActive={activeMenu === "settings"}
+                        render={<Link to="/dashboard/settings" />}
+                        onClick={() => setActiveMenu?.("settings")}
+                      >
+                        <span>{s.items.settings}</span>
+                      </SidebarMenuSubButton>
+                    </SidebarMenuSubItem>
+                    <SidebarMenuSubItem>
+                      <SidebarMenuSubButton
+                        isActive={activeMenu === "cms"}
+                        render={<Link to="/dashboard/settings/cms" />}
+                        onClick={() => setActiveMenu?.("cms")}
+                      >
+                        <FileText className="size-3.5" />
+                        <span>{s.items.cms}</span>
+                      </SidebarMenuSubButton>
+                    </SidebarMenuSubItem>
+                  </SidebarMenuSub>
+                )}
               </SidebarMenuItem>
             </SidebarMenu>
           </SidebarGroupContent>
