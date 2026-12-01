@@ -175,7 +175,7 @@ export default function DashboardCouponCreatePage() {
                           </span>
                         </div>
                         <span className="font-mono text-[11px] text-muted-foreground">
-                          $ off
+                          ฿ off
                         </span>
                       </button>
                     </div>
@@ -189,7 +189,7 @@ export default function DashboardCouponCreatePage() {
                     <div className="pt-0.5">
                       <div className="flex rounded-md border border-input shadow-2xs focus-within:border-ring focus-within:ring-1 focus-within:ring-ring">
                         <span className="flex select-none items-center rounded-l-md border-r border-input bg-muted/60 px-3 font-mono text-xs font-semibold text-muted-foreground">
-                          {discountType === "percent" ? "%" : "$"}
+                          {discountType === "percent" ? "%" : "฿"}
                         </span>
                         <Input
                           {...field}
@@ -291,7 +291,7 @@ export default function DashboardCouponCreatePage() {
                         htmlFor="min-spend"
                         className="text-xs font-medium text-foreground"
                       >
-                        Min Spend ($){" "}
+                        Min Spend (฿){" "}
                         <span className="font-normal text-muted-foreground">
                           (optional)
                         </span>

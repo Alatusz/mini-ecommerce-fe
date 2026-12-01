@@ -50,7 +50,8 @@
       "shipping": "Shipping Rates",
       "notifications": "Notifications",
       "viewStorefront": "View Storefront",
-      "settings": "Settings"
+      "settings": "Settings",
+      "cms": "Content Management System"
     }
   },
   "navbar": {
@@ -78,7 +79,8 @@
       "inventory": "Inventory & Stock",
       "shipping": "Shipping Rates",
       "notifications": "System Notifications",
-      "settings": "Store Settings"
+      "settings": "Store Settings",
+      "cms": "Content Management System"
     },
     "breadcrumbs": {
       "editOrder": "Edit Order",

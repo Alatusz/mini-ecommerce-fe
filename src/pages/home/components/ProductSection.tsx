@@ -1,57 +1,26 @@
-import { useState, useMemo } from "react"
+// React
 import { Link } from "react-router-dom"
+
+// Libraries
 import { ArrowRight } from "lucide-react"
-import {
-  useStorefrontProductsQuery,
-  mapProductToCard,
-} from "../useHubs"
-import ProductCard from "./ProductCard"
+
+// Hooks
+import { mapProductToCard, useStorefrontProductsQuery } from "../useHubs"
+
+// Components
 import { Skeleton } from "@/components/ui/skeleton"
-
-type TabType = "all" | "new" | "discount"
-
-const tabs: { id: TabType; label: string }[] = [
-  { id: "all", label: "All Products" },
-  { id: "new", label: "New Arrival" },
-  { id: "discount", label: "On Sale" },
-]
+import ProductCard from "./ProductCard"
 
 function ProductSection() {
-  const [activeTab, setActiveTab] = useState<TabType>("all")
-  const { data, isLoading } = useStorefrontProductsQuery({ limit: 12 })
-
-  const displayProducts = useMemo(() => {
-    const raw = data?.data ?? []
-    const mapped = raw.map(mapProductToCard)
-
-    if (activeTab === "discount") {
-      return mapped.slice(0, 6)
-    }
-    if (activeTab === "new") {
-      return mapped.slice(0, 6)
-    }
-    return mapped.slice(0, 12)
-  }, [data, activeTab])
+  const { data, isLoading } = useStorefrontProductsQuery({ limit: 6 })
+  const products = (data?.data ?? []).map(mapProductToCard).slice(0, 6)
 
   return (
     <section className="flex flex-col gap-6">
-      <div className="flex items-center justify-between border-b pb-2">
-        <div className="flex items-center gap-6">
-          {tabs.map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setActiveTab(tab.id)}
-              className={`relative cursor-pointer pb-2 text-sm font-semibold ${
-                activeTab === tab.id
-                  ? "text-foreground after:absolute after:bottom-[-9px] after:left-0 after:h-0.5 after:w-full after:bg-foreground"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
+      <div className="flex items-center justify-between">
+        <h2 className="text-xl font-bold tracking-tight sm:text-2xl">
+          Products
+        </h2>
 
         <Link
           to="/products"
@@ -68,13 +37,13 @@ function ProductSection() {
             <Skeleton key={i} className="h-64 rounded-lg" />
           ))}
         </div>
-      ) : displayProducts.length === 0 ? (
+      ) : products.length === 0 ? (
         <div className="rounded-xl border border-dashed py-10 text-center text-xs text-muted-foreground">
           No products available
         </div>
       ) : (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-          {displayProducts.map((product) => (
+          {products.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
         </div>

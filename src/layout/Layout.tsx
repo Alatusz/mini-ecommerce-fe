@@ -1,5 +1,6 @@
 import { Outlet } from "react-router-dom"
 import Navbar from "./Navbar"
+import Footer from "./Footer"
 
 function MainLayout() {
   return (
@@ -13,9 +14,7 @@ function MainLayout() {
         <Outlet />
       </main>
       {/* FOOTER */}
-      <footer className="border-t py-6 text-center text-sm text-muted-foreground">
-        <p>© {new Date().getFullYear()} Alatusz.Dev. All rights reserved</p>
-      </footer>
+      <Footer />
     </div>
   )
 }

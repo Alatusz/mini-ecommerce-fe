@@ -131,7 +131,7 @@ export function ProductTable({
           const price = info.getValue() ?? 0
           return (
             <span className="text-xs font-semibold text-foreground tabular-nums">
-              ${price.toLocaleString("en-US", { minimumFractionDigits: 2 })}
+              ฿{price.toLocaleString("en-US", { minimumFractionDigits: 2 })}
             </span>
           )
         },

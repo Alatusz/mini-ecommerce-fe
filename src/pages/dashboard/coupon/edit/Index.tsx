@@ -194,7 +194,7 @@ export default function DashboardCouponEditPage() {
                           </span>
                         </div>
                         <span className="font-mono text-[11px] text-muted-foreground">
-                          $ off
+                          ฿ off
                         </span>
                       </button>
                     </div>
@@ -208,7 +208,7 @@ export default function DashboardCouponEditPage() {
                     <div className="pt-0.5">
                       <div className="flex rounded-md border border-input shadow-2xs focus-within:border-ring focus-within:ring-1 focus-within:ring-ring">
                         <span className="flex select-none items-center rounded-l-md border-r border-input bg-muted/60 px-3 font-mono text-xs font-semibold text-muted-foreground">
-                          {watchedValues.discountType === "percent" ? "%" : "$"}
+                          {watchedValues.discountType === "percent" ? "%" : "฿"}
                         </span>
                         <Input
                           {...field}
@@ -320,7 +320,7 @@ export default function DashboardCouponEditPage() {
                         htmlFor="min-spend"
                         className="text-xs font-medium text-foreground"
                       >
-                        Min Spend ($){" "}
+                        Min Spend (฿){" "}
                         <span className="font-normal text-muted-foreground">
                           (optional)
                         </span>
@@ -387,7 +387,7 @@ export default function DashboardCouponEditPage() {
                   <span className="font-medium text-foreground">
                     {watchedValues.discountType === "percent"
                       ? `${watchedValues.discountValue || 0}% off`
-                      : `$${watchedValues.discountValue || 0} off`}
+                      : `฿${watchedValues.discountValue || 0} off`}
                   </span>
                 </div>
                 <span className="text-muted-foreground">
