@@ -1,25 +1,16 @@
-import { Link, useLocation, useNavigate } from "react-router-dom"
-import { formatDistanceToNow } from "date-fns"
+import { Link, useLocation } from "react-router-dom"
 import {
   Search,
-  Bell,
   Store,
   LogOut,
   User as UserIcon,
   Settings,
-  Check,
 } from "lucide-react"
 
 import { useAuth } from "@/context/AuthContext"
-import {
-  useNotificationsQuery,
-  useReadAllNotificationsMutation,
-  useReadNotificationMutation,
-} from "@/hooks/use-notificationHubs"
-import type { INotification } from "@/services/notification.services"
 import { SidebarTrigger } from "@/components/ui/sidebar"
 import { Separator } from "@/components/ui/separator"
-import { NotificationBadge } from "@/components/common/NotificationBadge"
+import { NotificationDropdown } from "@/components/common/NotificationDropdown"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -59,7 +50,6 @@ export function DashboardNavbar({
   const { dict } = useLanguage()
   const n = dict.navbar
   const location = useLocation()
-  const navigate = useNavigate()
 
   let activeMenu = propActiveMenu
   if (!activeMenu) {
@@ -83,28 +73,6 @@ export function DashboardNavbar({
       activeMenu = "settings"
     } else {
       activeMenu = "dashboard"
-    }
-  }
-
-  const { data: notificationRes, isLoading: isNotificationsLoading } =
-    useNotificationsQuery(20, Boolean(user))
-  const readNotificationMutation = useReadNotificationMutation()
-  const readAllNotificationsMutation = useReadAllNotificationsMutation()
-
-  const notifications = notificationRes?.data?.items ?? []
-  const unreadCount = notificationRes?.data?.unreadCount ?? 0
-
-  const handleMarkAllAsRead = () => {
-    if (unreadCount === 0 || readAllNotificationsMutation.isPending) return
-    readAllNotificationsMutation.mutate()
-  }
-
-  const handleNotificationClick = (item: INotification) => {
-    if (!item.isRead) {
-      readNotificationMutation.mutate(item.id)
-    }
-    if (item.link) {
-      navigate(item.link)
     }
   }
 
@@ -259,101 +227,8 @@ export function DashboardNavbar({
           </Button>
         </Link>
 
-        {/* ── Notifications with Transitions.dev Notification Badge ── */}
-        <DropdownMenu>
-          <DropdownMenuTrigger
-            render={
-              <Button
-                variant="ghost"
-                size="icon-sm"
-                className="relative cursor-pointer text-muted-foreground hover:text-foreground"
-                title={`Notifications (${unreadCount} unread)`}
-              >
-                <Bell className="size-4" />
-                {/* Notification badge transition from transitions.dev */}
-                <NotificationBadge count={unreadCount} />
-              </Button>
-            }
-          />
-
-          <DropdownMenuContent align="end" className="w-80 p-0 shadow-xl border-border/80">
-            <div className="flex items-center justify-between border-b border-border/60 px-4 py-3 bg-muted/30">
-              <div className="flex items-center gap-2">
-                <span className="font-semibold text-xs text-foreground">
-                  Notifications
-                </span>
-                {unreadCount > 0 && (
-                  <span className="rounded-full bg-red-500/15 px-2 py-0.5 text-[10px] font-bold text-red-600 dark:text-red-400">
-                    {unreadCount} new
-                  </span>
-                )}
-              </div>
-              {unreadCount > 0 && (
-                <button
-                  type="button"
-                  onClick={handleMarkAllAsRead}
-                  disabled={readAllNotificationsMutation.isPending}
-                  className="flex items-center gap-1 text-[11px] font-medium text-muted-foreground hover:text-foreground cursor-pointer transition-colors disabled:opacity-50"
-                  title="Mark all as read"
-                >
-                  <Check className="size-3" />
-                  <span>Mark all read</span>
-                </button>
-              )}
-            </div>
-
-            <div className="divide-y divide-border/40 max-h-72 overflow-y-auto">
-              {isNotificationsLoading ? (
-                <div className="p-4 text-center text-xs text-muted-foreground">
-                  Loading notifications...
-                </div>
-              ) : notifications.length === 0 ? (
-                <div className="p-6 text-center text-xs text-muted-foreground">
-                  No notifications yet
-                </div>
-              ) : (
-                notifications.map((item) => (
-                  <div
-                    key={item.id}
-                    onClick={() => handleNotificationClick(item)}
-                    className={`flex items-start gap-3 p-3 transition-colors cursor-pointer hover:bg-muted/40 ${
-                      !item.isRead ? "bg-muted/15" : "opacity-75"
-                    }`}
-                  >
-                    <span
-                      className={`mt-1 size-2 rounded-full shrink-0 transition-all ${
-                        !item.isRead
-                          ? "bg-red-500 ring-2 ring-red-500/20"
-                          : "bg-muted-foreground/30"
-                      }`}
-                    />
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center justify-between gap-2">
-                        <p
-                          className={`text-xs truncate ${
-                            !item.isRead
-                              ? "font-semibold text-foreground"
-                              : "font-normal text-muted-foreground"
-                          }`}
-                        >
-                          {item.title}
-                        </p>
-                        <span className="text-[10px] text-muted-foreground shrink-0">
-                          {formatDistanceToNow(new Date(item.createdAt), {
-                            addSuffix: true,
-                          })}
-                        </span>
-                      </div>
-                      <p className="text-[11px] text-muted-foreground mt-0.5 line-clamp-2">
-                        {item.message}
-                      </p>
-                    </div>
-                  </div>
-                ))
-              )}
-            </div>
-          </DropdownMenuContent>
-        </DropdownMenu>
+        {/* ── Notifications ── */}
+        <NotificationDropdown />
 
         {/* Language & Theme Toggle */}
         <LanguageToggle />
