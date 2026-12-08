@@ -2,6 +2,7 @@ export const FALLBACK_IMAGE = "/images/image-not-found.svg"
 
 export const QUERY_KEYS = {
   AUTH: "auth",
+  NOTIFICATIONS: "NOTIFICATIONS",
   DASHBOARD: {
     CATEGORIES_LIST: "CATEGORIES_LIST",
     ORDERS_LIST: "ORDERS_LIST",
