@@ -43,6 +43,7 @@ import {
   DrawerTrigger,
 } from "@/components/ui/drawer"
 import ThemeToggle from "@/components/shares/Theme-toggle"
+import { NotificationDropdown } from "@/components/common/NotificationDropdown"
 
 function Navbar() {
   const { user, logout, isLoading } = useAuth()
@@ -276,6 +277,8 @@ function Navbar() {
             </DrawerFooter>
           </DrawerContent>
         </Drawer>
+
+        {user && <NotificationDropdown />}
 
         <ThemeToggle />
 

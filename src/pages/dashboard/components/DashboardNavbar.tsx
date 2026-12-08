@@ -1,20 +1,16 @@
-import { useState } from "react"
 import { Link, useLocation } from "react-router-dom"
 import {
   Search,
-  Bell,
   Store,
   LogOut,
   User as UserIcon,
   Settings,
-  Check,
-  RotateCcw,
 } from "lucide-react"
 
 import { useAuth } from "@/context/AuthContext"
 import { SidebarTrigger } from "@/components/ui/sidebar"
 import { Separator } from "@/components/ui/separator"
-import { NotificationBadge } from "@/components/common/NotificationBadge"
+import { NotificationDropdown } from "@/components/common/NotificationDropdown"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -38,14 +34,6 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import ThemeToggle from "@/components/shares/Theme-toggle"
 import LanguageToggle from "@/components/shares/Language-toggle"
 import { useLanguage } from "@/context/LanguageContext"
-
-interface NotificationItem {
-  id: string
-  title: string
-  desc: string
-  time: string
-  read: boolean
-}
 
 interface DashboardNavbarProps {
   searchQuery?: string
@@ -86,47 +74,6 @@ export function DashboardNavbar({
     } else {
       activeMenu = "dashboard"
     }
-  }
-
-  // Notification state with unread tracking for transitions.dev notification-badge
-  const [notifications, setNotifications] = useState<NotificationItem[]>([
-    {
-      id: "1",
-      title: "New order received",
-      desc: "Order #ORD-9281 by Alice Johnson ($259.00)",
-      time: "5m ago",
-      read: false,
-    },
-    {
-      id: "2",
-      title: "Inventory low stock alert",
-      desc: "iPad Pro M4 (13-inch) is down to 3 units",
-      time: "25m ago",
-      read: false,
-    },
-    {
-      id: "3",
-      title: "New 5-star review posted",
-      desc: "Michael Brown reviewed MacBook Pro 16",
-      time: "1h ago",
-      read: false,
-    },
-  ])
-
-  const unreadCount = notifications.filter((n) => !n.read).length
-
-  const markAllAsRead = () => {
-    setNotifications((prev) => prev.map((n) => ({ ...n, read: true })))
-  }
-
-  const toggleNotification = (id: string) => {
-    setNotifications((prev) =>
-      prev.map((n) => (n.id === id ? { ...n, read: !n.read } : n))
-    )
-  }
-
-  const resetNotifications = () => {
-    setNotifications((prev) => prev.map((n) => ({ ...n, read: false })))
   }
 
   const menuTitles: Record<string, string> = n.titles
@@ -280,107 +227,8 @@ export function DashboardNavbar({
           </Button>
         </Link>
 
-        {/* ── Notifications with Transitions.dev Notification Badge ── */}
-        <DropdownMenu>
-          <DropdownMenuTrigger
-            render={
-              <Button
-                variant="ghost"
-                size="icon-sm"
-                className="relative cursor-pointer text-muted-foreground hover:text-foreground"
-                title={`Notifications (${unreadCount} unread)`}
-              >
-                <Bell className="size-4" />
-                {/* Notification badge transition from transitions.dev */}
-                <NotificationBadge count={unreadCount} />
-              </Button>
-            }
-          />
-
-          <DropdownMenuContent align="end" className="w-80 p-0 shadow-xl border-border/80">
-            <div className="flex items-center justify-between border-b border-border/60 px-4 py-3 bg-muted/30">
-              <div className="flex items-center gap-2">
-                <span className="font-semibold text-xs text-foreground">
-                  Notifications
-                </span>
-                {unreadCount > 0 && (
-                  <span className="rounded-full bg-red-500/15 px-2 py-0.5 text-[10px] font-bold text-red-600 dark:text-red-400">
-                    {unreadCount} new
-                  </span>
-                )}
-              </div>
-              <div>
-                {unreadCount > 0 ? (
-                  <button
-                    type="button"
-                    onClick={markAllAsRead}
-                    className="flex items-center gap-1 text-[11px] font-medium text-muted-foreground hover:text-foreground cursor-pointer transition-colors"
-                    title="Mark all as read"
-                  >
-                    <Check className="size-3" />
-                    <span>Mark all read</span>
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={resetNotifications}
-                    className="flex items-center gap-1 text-[11px] font-medium text-muted-foreground hover:text-foreground cursor-pointer transition-colors"
-                    title="Reset unread notifications"
-                  >
-                    <RotateCcw className="size-3" />
-                    <span>Reset</span>
-                  </button>
-                )}
-              </div>
-            </div>
-
-            <div className="divide-y divide-border/40 max-h-72 overflow-y-auto">
-              {notifications.map((item) => (
-                <div
-                  key={item.id}
-                  onClick={() => toggleNotification(item.id)}
-                  className={`flex items-start gap-3 p-3 transition-colors cursor-pointer hover:bg-muted/40 ${
-                    !item.read ? "bg-muted/15" : "opacity-75"
-                  }`}
-                  title={item.read ? "Click to mark as unread" : "Click to mark as read"}
-                >
-                  <span
-                    className={`mt-1 size-2 rounded-full shrink-0 transition-all ${
-                      !item.read
-                        ? "bg-red-500 ring-2 ring-red-500/20"
-                        : "bg-muted-foreground/30"
-                    }`}
-                  />
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center justify-between gap-2">
-                      <p
-                        className={`text-xs truncate ${
-                          !item.read
-                            ? "font-semibold text-foreground"
-                            : "font-normal text-muted-foreground"
-                        }`}
-                      >
-                        {item.title}
-                      </p>
-                      <span className="text-[10px] text-muted-foreground shrink-0">
-                        {item.time}
-                      </span>
-                    </div>
-                    <p className="text-[11px] text-muted-foreground mt-0.5 line-clamp-2">
-                      {item.desc}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="border-t border-border/60 p-2 text-center bg-muted/10">
-              <span className="text-[10px] text-muted-foreground font-mono">
-                Transitions.dev • Notification badge
-              </span>
-            </div>
-          </DropdownMenuContent>
-        </DropdownMenu>
+        {/* ── Notifications ── */}
+        <NotificationDropdown />
 
         {/* Language & Theme Toggle */}
         <LanguageToggle />

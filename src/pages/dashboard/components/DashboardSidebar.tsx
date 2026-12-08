@@ -6,13 +6,8 @@ import {
   Package,
   Tags,
   Users,
-  Star,
   TicketPercent,
-  Image as ImageIcon,
-  TrendingUp,
-  Layers,
   Truck,
-  Bell,
   Settings,
   Store,
   ChevronRight,
@@ -180,18 +175,6 @@ export function DashboardSidebar({
                   </SidebarMenuButton>
                 </Link>
               </SidebarMenuItem>
-
-              <SidebarMenuItem>
-                <SidebarMenuButton
-                  isActive={activeMenu === "reviews"}
-                  onClick={() => setActiveMenu?.("reviews")}
-                  tooltip={s.items.reviews}
-                  className="cursor-pointer"
-                >
-                  <Star className="size-4" />
-                  <span>{s.items.reviews}</span>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
@@ -216,18 +199,6 @@ export function DashboardSidebar({
                   </SidebarMenuButton>
                 </Link>
               </SidebarMenuItem>
-
-              <SidebarMenuItem>
-                <SidebarMenuButton
-                  isActive={activeMenu === "banners"}
-                  onClick={() => setActiveMenu?.("banners")}
-                  tooltip={s.items.banners}
-                  className="cursor-pointer"
-                >
-                  <ImageIcon className="size-4" />
-                  <span>{s.items.banners}</span>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
@@ -240,30 +211,6 @@ export function DashboardSidebar({
           <SidebarGroupContent>
             <SidebarMenu>
               <SidebarMenuItem>
-                <SidebarMenuButton
-                  isActive={activeMenu === "analytics"}
-                  onClick={() => setActiveMenu?.("analytics")}
-                  tooltip={s.items.analytics}
-                  className="cursor-pointer"
-                >
-                  <TrendingUp className="size-4" />
-                  <span>{s.items.analytics}</span>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-
-              <SidebarMenuItem>
-                <SidebarMenuButton
-                  isActive={activeMenu === "inventory"}
-                  onClick={() => setActiveMenu?.("inventory")}
-                  tooltip={s.items.inventory}
-                  className="cursor-pointer"
-                >
-                  <Layers className="size-4" />
-                  <span>{s.items.inventory}</span>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-
-              <SidebarMenuItem>
                 <Link to="/dashboard/shipping" className="w-full">
                   <SidebarMenuButton
                     isActive={activeMenu === "shipping"}
@@ -275,18 +222,6 @@ export function DashboardSidebar({
                     <span>Shipping Rates</span>
                   </SidebarMenuButton>
                 </Link>
-              </SidebarMenuItem>
-
-              <SidebarMenuItem>
-                <SidebarMenuButton
-                  isActive={activeMenu === "notifications"}
-                  onClick={() => setActiveMenu?.("notifications")}
-                  tooltip={s.items.notifications}
-                  className="cursor-pointer"
-                >
-                  <Bell className="size-4" />
-                  <span>{s.items.notifications}</span>
-                </SidebarMenuButton>
               </SidebarMenuItem>
             </SidebarMenu>
           </SidebarGroupContent>
