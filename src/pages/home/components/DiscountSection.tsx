@@ -1,4 +1,5 @@
 import { useMemo } from "react"
+import { useLanguage } from "@/context/LanguageContext"
 import {
   useStorefrontProductsQuery,
   mapProductToCard,
@@ -7,6 +8,7 @@ import ProductCard from "./ProductCard"
 import { Skeleton } from "@/components/ui/skeleton"
 
 function DiscountSection() {
+  const { dict } = useLanguage()
   const { data, isLoading } = useStorefrontProductsQuery({ limit: 12 })
 
   const discountProducts = useMemo(() => {
@@ -17,7 +19,7 @@ function DiscountSection() {
     <section className="flex flex-col gap-6">
       <div className="flex items-center justify-between">
         <h2 className="text-xl font-bold tracking-tight sm:text-2xl">
-          Discounts up to -50%
+          {dict.storefront.home.discounts}
         </h2>
       </div>
 

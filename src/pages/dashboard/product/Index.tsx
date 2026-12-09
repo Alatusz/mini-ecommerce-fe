@@ -4,12 +4,14 @@ import { Plus } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { PageContent } from "@/components/common/PageContent"
 import { PageHeader } from "@/components/common/PageHeader"
+import { useLanguage } from "@/context/LanguageContext"
 import { useProduct } from "./useHooks"
 import { ProductStatsGrid } from "./common/ProductStatsGrid"
 import { ProductTable } from "./common/ProductTable"
 import { ProductDeleteDialog } from "./common/ProductDeleteDialog"
 
 export default function DashboardProductPage() {
+  const { dict } = useLanguage()
   const {
     products,
     total,
@@ -36,8 +38,8 @@ export default function DashboardProductPage() {
     <PageContent>
       {/* ── Page Header ── */}
       <PageHeader
-        title="Products"
-        description="Manage product catalog, live inventory, and multi-channel pricing."
+        title={dict.dashboard.products.title}
+        description={dict.dashboard.products.description}
       >
         <Link to="/dashboard/product/create">
           <Button
@@ -45,7 +47,7 @@ export default function DashboardProductPage() {
             className="h-8 shrink-0 cursor-pointer gap-1.5 px-3.5 text-xs"
           >
             <Plus className="size-3.5" />
-            <span>Add Product</span>
+            <span>{dict.dashboard.products.addProduct}</span>
           </Button>
         </Link>
       </PageHeader>

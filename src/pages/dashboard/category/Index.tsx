@@ -9,12 +9,14 @@ import { Plus } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { PageContent } from "@/components/common/PageContent"
+import { useLanguage } from "@/context/LanguageContext"
 import { useCategory } from "./useHooks"
 import { CategoryStatsGrid } from "./common/CategoryStatsGrid"
 import { CategoryTable } from "./common/CategoryTable"
 import { CategoryDeleteDialog } from "./common/CategoryDeleteDialog"
 
 export default function DashboardCategoryPage() {
+  const { dict } = useLanguage()
   const {
     categories,
     total,
@@ -43,7 +45,7 @@ export default function DashboardCategoryPage() {
       <div className="flex items-center justify-between gap-4">
         <div>
           <h1 className="text-xl font-semibold tracking-tight text-foreground">
-            Categories
+            {dict.dashboard.categories.title}
           </h1>
         </div>
 
@@ -53,7 +55,7 @@ export default function DashboardCategoryPage() {
             className="h-8 shrink-0 cursor-pointer gap-1.5 rounded-full px-3.5 text-xs"
           >
             <Plus className="size-3.5" />
-            <span>Add Category</span>
+            <span>{dict.dashboard.categories.addCategory}</span>
           </Button>
         </Link>
       </div>

@@ -11,6 +11,7 @@ import {
   Store,
 } from "lucide-react"
 
+import { useLanguage } from "@/context/LanguageContext"
 import { useSettings } from "./useHooks"
 import { PageContent } from "@/components/common/PageContent"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
@@ -24,6 +25,7 @@ import { Progress } from "@/components/ui/progress"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
 export default function DashboardSettingsPage() {
+  const { dict } = useLanguage()
   const {
     theme,
     handleThemeModeChange,
@@ -44,10 +46,10 @@ export default function DashboardSettingsPage() {
         {/* ── Page Header ── */}
         <div className="flex flex-col gap-1">
           <h1 className="text-xl font-bold tracking-tight text-foreground">
-            Store Settings
+            {dict.dashboard.settings.title}
           </h1>
           <p className="text-xs text-muted-foreground">
-            Customize the admin console appearance, brand color palettes, and interface theme.
+            {dict.dashboard.settings.description}
           </p>
         </div>
 

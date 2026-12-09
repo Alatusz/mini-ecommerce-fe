@@ -11,22 +11,50 @@
       "cancel": "Cancel",
       "back": "Back",
       "reset": "Reset",
+      "resetFilters": "Reset Filters",
+      "refresh": "Refresh",
+      "retry": "Retry",
+      "tryAgain": "Try Again",
+      "close": "Close",
       "apply": "Apply",
       "search": "Search",
       "viewAll": "View all",
-      "loading": "Loading..."
+      "loading": "Loading...",
+      "previous": "Previous",
+      "next": "Next",
+      "browse": "Browse"
     },
     "status": {
       "active": "Active",
+      "inactive": "Inactive",
+      "suspended": "Suspended",
       "draft": "Draft",
       "archived": "Archived",
       "published": "Published",
       "pending": "Pending",
+      "processing": "Processing",
       "paid": "Paid",
       "shipped": "Shipped",
       "delivered": "Delivered",
-      "cancelled": "Cancelled"
+      "completed": "Completed",
+      "cancelled": "Cancelled",
+      "scheduled": "Scheduled",
+      "expired": "Expired",
+      "disabled": "Disabled"
+    },
+    "pagination": {
+      "showing": "Showing",
+      "of": "of",
+      "results": "results",
+      "page": "Page"
     }
+  },
+  "notifications": {
+    "title": "Notifications",
+    "new": "new",
+    "markAllRead": "Mark all read",
+    "loading": "Loading notifications...",
+    "empty": "No notifications yet"
   },
   "sidebar": {
     "console": "Admin Console",
@@ -51,7 +79,9 @@
       "notifications": "Notifications",
       "viewStorefront": "View Storefront",
       "settings": "Settings",
-      "cms": "Content Management System"
+      "themeSettings": "Theme Settings",
+      "cms": "Content Management System",
+      "activityLog": "Activity Log"
     }
   },
   "navbar": {
@@ -80,7 +110,8 @@
       "shipping": "Shipping Rates",
       "notifications": "System Notifications",
       "settings": "Store Settings",
-      "cms": "Content Management System"
+      "cms": "Content Management System",
+      "activityLog": "Activity Log"
     },
     "breadcrumbs": {
       "editOrder": "Edit Order",
@@ -89,7 +120,9 @@
       "createProduct": "Create Product",
       "editProduct": "Edit Product",
       "createCoupon": "Create Coupon",
-      "editCoupon": "Edit Coupon"
+      "editCoupon": "Edit Coupon",
+      "createShipping": "Create Shipping Rate",
+      "editShipping": "Edit Shipping Rate"
     }
   },
   "dashboard": {
@@ -128,9 +161,121 @@
       "createTitle": "New Coupon",
       "editTitle": "Edit Coupon"
     },
+    "shipping": {
+      "title": "Shipping Rates",
+      "description": "Configure delivery methods, shipping fees, and free shipping thresholds.",
+      "addRate": "Add Shipping Rate",
+      "createTitle": "Create Shipping Rate",
+      "createDesc": "Add a delivery carrier, fee, and free-shipping threshold.",
+      "editTitle": "Edit Shipping Rate",
+      "editDesc": "Update shipping cost, free-shipping threshold, and delivery SLA.",
+      "loading": "Loading shipping rates...",
+      "error": "Failed to load shipping rates.",
+      "emptyTitle": "No shipping rates configured",
+      "emptyDesc": "Add your first shipping method so customers can choose delivery at checkout.",
+      "free": "Free",
+      "days": "days",
+      "columns": {
+        "order": "Order",
+        "methodName": "Method Name",
+        "shippingFee": "Shipping Fee",
+        "freeMinSpend": "Free Min Spend",
+        "deliverySla": "Delivery SLA",
+        "status": "Status",
+        "actions": "Actions"
+      }
+    },
+    "cms": {
+      "title": "Content Management System",
+      "description": "Manage bilingual storefront text, links, and banner images by section key.",
+      "addKey": "Add CMS Key",
+      "createKey": "Create Key",
+      "editPrefix": "Edit",
+      "createDialogDesc": "Create a new CMS entry. Existing keys will be updated automatically.",
+      "editDialogDesc": "Update labels, content type, or media for this CMS key.",
+      "allGroups": "All",
+      "groups": {
+        "hero_section": "Hero Section",
+        "main_content_section": "Main Content",
+        "footer_section": "Footer Section",
+        "general": "General"
+      },
+      "types": {
+        "text": "Text",
+        "link": "Link",
+        "img": "Image"
+      },
+      "columns": {
+        "group": "Group",
+        "key": "Key",
+        "labelTh": "Thai Label",
+        "labelEn": "English Label",
+        "type": "Type",
+        "action": "Action"
+      },
+      "form": {
+        "key": "Key",
+        "group": "Group",
+        "selectGroup": "Select group",
+        "labelTh": "Label (TH)",
+        "labelEn": "Label (EN)",
+        "contentType": "Content Type",
+        "destinationUrl": "Destination URL",
+        "image": "Image",
+        "uploadHint": "Click to upload image (max 5MB)",
+        "pasteImageUrl": "Or paste image URL..."
+      },
+      "emptyTitle": "No CMS content found",
+      "emptyDesc": "Create your first CMS key to manage storefront copy, links, or banners.",
+      "errorTitle": "Failed to load CMS entries"
+    },
+    "activityLog": {
+      "title": "Activity Log",
+      "description": "Track administrative actions, status updates, and field-level changes across the store.",
+      "logsCount": "logs",
+      "searchPlaceholder": "Search summary, entity ID, or actor...",
+      "allEntities": "All Entities",
+      "allActions": "All Actions",
+      "actions": {
+        "create": "Create",
+        "update": "Update",
+        "delete": "Delete",
+        "status_change": "Status Change"
+      },
+      "entities": {
+        "order": "Order",
+        "product": "Product",
+        "category": "Category",
+        "coupon": "Coupon",
+        "user": "User",
+        "cms": "CMS",
+        "shipping_rate": "Shipping Rate"
+      },
+      "columns": {
+        "actor": "Actor",
+        "action": "Action",
+        "entity": "Entity",
+        "entityId": "Entity ID",
+        "summary": "Summary",
+        "time": "Time",
+        "viewDiff": "View Diff"
+      },
+      "diffDialog": {
+        "title": "Activity Changes Diff",
+        "field": "Field",
+        "before": "Before",
+        "after": "After",
+        "noChanges": "No field-level changes recorded for this action."
+      },
+      "emptyTitle": "No activity logs found",
+      "emptyFilteredDesc": "Try adjusting or resetting your filter criteria.",
+      "emptyDesc": "Administrative actions will appear here once recorded.",
+      "errorTitle": "Failed to load activity logs",
+      "errorDesc": "Please check your permissions or try again."
+    },
     "settings": {
       "title": "Store Settings",
-      "description": "Customize the admin console appearance, brand color palettes, and language.",
+      "description": "Customize the admin console appearance, brand color palettes, and interface theme.",
       "languageTitle": "Language",
       "languageDescription": "Switch interface language between Thai and English."
     }
@@ -142,6 +287,10 @@
       "myOrders": "My Orders",
       "wishlist": "Wishlist",
       "cart": "Shopping Cart",
+      "cartEmpty": "Your cart is empty",
+      "cartEmptyDesc": "Browse products you love and add them to your cart.",
+      "subtotal": "Subtotal",
+      "proceedCheckout": "Proceed to Checkout",
       "profile": "My Profile",
       "orderHistory": "Order History",
       "dashboard": "Admin Console",
@@ -151,10 +300,18 @@
     },
     "home": {
       "browseByCategory": "Browse By Category",
+      "noCategories": "No categories available",
+      "productsTitle": "Products",
+      "noProducts": "No products available",
       "allProducts": "All Products",
       "newArrival": "New Arrival",
       "onSale": "On Sale",
       "discounts": "Discounts up to -50%"
+    },
+    "footer": {
+      "shop": "Shop",
+      "supportPolicies": "Support & Policies",
+      "contactUs": "Contact Us"
     },
     "products": {
       "addToCart": "Add to Cart",
@@ -162,7 +319,22 @@
       "outOfStock": "Out of Stock",
       "filters": "Filters",
       "price": "Price",
-      "categories": "Categories"
+      "from": "From",
+      "to": "To",
+      "categories": "Categories",
+      "searchCategory": "Search category",
+      "noCategories": "No categories",
+      "productsCount": "Products",
+      "searchPlaceholder": "Search products...",
+      "sortBy": "Sort by",
+      "sortNewest": "Newest",
+      "sortPriceAsc": "Price: Low to High",
+      "sortPriceDesc": "Price: High to Low",
+      "sortName": "Product Name",
+      "viewResults": "View Results",
+      "emptyTitle": "No products match your filters",
+      "emptyDesc": "Try adjusting your price range, category, or search term.",
+      "resetFilters": "Reset all filters"
     },
     "cart": {
       "title": "Shopping Cart",
@@ -174,16 +346,28 @@
       "address": "Address",
       "shipping": "Shipping",
       "payment": "Payment",
-      "payNow": "Pay Now"
+      "payNow": "Pay Now",
+      "loading": "Loading checkout...",
+      "emptyDesc": "Add products to your cart before proceeding to checkout.",
+      "browseProducts": "Browse Products"
     },
     "profile": {
       "personalInfo": "Personal Info",
       "addresses": "Shipping Addresses",
-      "security": "Security & Password"
+      "security": "Security & Password",
+      "browseProducts": "Browse Products",
+      "memberSince": "Member since"
     },
     "myOrders": {
       "title": "My Orders",
-      "subtitle": "Track shipment status, inspect order history, and manage your orders."
+      "subtitle": "Track shipment status, inspect order history, and manage your orders.",
+      "searchPlaceholder": "Search #ORD or product name...",
+      "all": "All",
+      "emptyTitle": "You have no orders yet",
+      "emptyFilteredTitle": "No matching orders found",
+      "emptyDesc": "Browse our products and start shopping with fast, secure delivery.",
+      "emptyFilteredDesc": "Try changing your search keyword or switching status tabs.",
+      "browseProducts": "Browse Products"
     }
   },
   "auth": {
@@ -193,7 +377,9 @@
       "email": "Email",
       "password": "Password",
       "submit": "Login",
-      "submitting": "Logging in..."
+      "submitting": "Logging in...",
+      "noAccount": "Don't have an account?",
+      "signUpLink": "Sign up"
     },
     "register": {
       "title": "Create an account",
@@ -201,7 +387,10 @@
       "email": "Email",
       "password": "Password",
       "confirmPassword": "Confirm Password",
-      "submit": "Sign Up"
+      "submit": "Sign Up",
+      "submitting": "Creating account...",
+      "hasAccount": "Already have an account?",
+      "loginLink": "Login"
     }
   }
 }

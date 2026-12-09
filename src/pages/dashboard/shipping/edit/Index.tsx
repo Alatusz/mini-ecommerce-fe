@@ -3,9 +3,11 @@ import { AlertCircle, ArrowLeft, Loader2 } from "lucide-react"
 import { PageContent } from "@/components/common/PageContent"
 import { Button } from "@/components/ui/button"
 import { ShippingRateForm } from "../common/ShippingRateForm"
+import { useLanguage } from "@/context/LanguageContext"
 import { useShippingEdit } from "./useHooks"
 
 export default function DashboardShippingEditPage() {
+  const { dict } = useLanguage()
   const {
     id,
     isLoading,
@@ -61,10 +63,10 @@ export default function DashboardShippingEditPage() {
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-lg font-semibold tracking-tight text-foreground">
-              Edit Shipping Rate
+              {dict.dashboard.shipping.editTitle}
             </h1>
             <p className="text-xs text-muted-foreground">
-              Update shipping cost, free-shipping threshold, and delivery SLA.
+              {dict.dashboard.shipping.editDesc}
             </p>
           </div>
           <Link to="/dashboard/shipping">
@@ -74,7 +76,7 @@ export default function DashboardShippingEditPage() {
               className="h-7 cursor-pointer gap-1.5 text-xs text-muted-foreground hover:text-foreground"
             >
               <ArrowLeft className="size-3.5" />
-              <span>Shipping Rates</span>
+              <span>{dict.dashboard.shipping.title}</span>
             </Button>
           </Link>
         </div>
@@ -82,7 +84,7 @@ export default function DashboardShippingEditPage() {
         <ShippingRateForm
           control={control}
           isSubmitting={isSubmitting}
-          submitLabel="Save Changes"
+          submitLabel={dict.shares.actions.saveChanges}
           onSubmit={handleSubmit}
           onCancel={handleCancel}
         />

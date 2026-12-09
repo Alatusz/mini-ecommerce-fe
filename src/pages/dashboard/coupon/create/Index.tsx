@@ -10,6 +10,7 @@ import {
   DollarSign,
 } from "lucide-react"
 
+import { useLanguage } from "@/context/LanguageContext"
 import { useCouponCreate } from "./useHooks"
 import { PageContent } from "@/components/common/PageContent"
 import { Button } from "@/components/ui/button"
@@ -18,6 +19,7 @@ import { Label } from "@/components/ui/label"
 import { Card, CardContent } from "@/components/ui/card"
 
 export default function DashboardCouponCreatePage() {
+  const { dict } = useLanguage()
   const {
     control,
     discountType,
@@ -34,7 +36,7 @@ export default function DashboardCouponCreatePage() {
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-lg font-semibold tracking-tight text-foreground">
-              New Coupon
+              {dict.dashboard.coupons.createTitle}
             </h1>
           </div>
           <Link to="/dashboard/coupon">
@@ -44,7 +46,7 @@ export default function DashboardCouponCreatePage() {
               className="h-7 cursor-pointer gap-1.5 text-xs text-muted-foreground hover:text-foreground"
             >
               <ArrowLeft className="size-3.5" />
-              <span>Coupons</span>
+              <span>{dict.dashboard.coupons.title}</span>
             </Button>
           </Link>
         </div>

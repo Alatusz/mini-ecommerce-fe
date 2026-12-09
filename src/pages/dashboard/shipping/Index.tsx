@@ -12,6 +12,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
+import { useLanguage } from "@/context/LanguageContext"
 import { useShippingRates } from "./useHooks"
 
 const formatTHB = (amount: number) =>
@@ -22,6 +23,7 @@ const formatTHB = (amount: number) =>
   }).format(amount)
 
 export default function DashboardShippingPage() {
+  const { dict } = useLanguage()
   const {
     shippingRates,
     isLoading,
@@ -37,14 +39,16 @@ export default function DashboardShippingPage() {
     <PageContent>
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Shipping Rates</h1>
+          <h1 className="text-2xl font-bold tracking-tight">
+            {dict.dashboard.shipping.title}
+          </h1>
           <p className="text-sm text-muted-foreground">
-            Manage delivery methods, shipping fees, and free-shipping thresholds.
+            {dict.dashboard.shipping.description}
           </p>
         </div>
         <Button onClick={handleCreate} className="cursor-pointer gap-1.5">
           <Plus className="h-4 w-4" />
-          Add Shipping Rate
+          {dict.dashboard.shipping.addRate}
         </Button>
       </div>
 
@@ -52,12 +56,12 @@ export default function DashboardShippingPage() {
         <CardContent className="p-0">
           {isLoading ? (
             <div className="p-8 text-center text-sm text-muted-foreground">
-              Loading shipping rates...
+              {dict.dashboard.shipping.loading}
             </div>
           ) : isError ? (
             <div className="flex flex-col items-center gap-3 p-8 text-center">
               <p className="text-sm text-destructive">
-                Failed to load shipping rates.
+                {dict.dashboard.shipping.error}
               </p>
               <Button
                 variant="outline"
@@ -65,16 +69,15 @@ export default function DashboardShippingPage() {
                 onClick={() => refetch()}
                 className="cursor-pointer"
               >
-                Retry
+                {dict.shares.actions.retry}
               </Button>
             </div>
           ) : shippingRates.length === 0 ? (
             <div className="flex flex-col items-center gap-2 p-10 text-center">
               <Truck className="h-8 w-8 text-muted-foreground" />
-              <p className="font-medium">No shipping rates configured</p>
+              <p className="font-medium">{dict.dashboard.shipping.emptyTitle}</p>
               <p className="text-sm text-muted-foreground">
-                Add your first shipping method so customers can choose delivery at
-                checkout.
+                {dict.dashboard.shipping.emptyDesc}
               </p>
               <Button
                 onClick={handleCreate}
@@ -82,20 +85,34 @@ export default function DashboardShippingPage() {
                 className="mt-2 cursor-pointer gap-1.5"
               >
                 <Plus className="h-4 w-4" />
-                Add Shipping Rate
+                {dict.dashboard.shipping.addRate}
               </Button>
             </div>
           ) : (
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead className="w-16">Order</TableHead>
-                  <TableHead>Method Name</TableHead>
-                  <TableHead>Shipping Fee</TableHead>
-                  <TableHead>Free Min Spend</TableHead>
-                  <TableHead>Delivery SLA</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead className="text-right">Actions</TableHead>
+                  <TableHead className="w-16">
+                    {dict.dashboard.shipping.columns.order}
+                  </TableHead>
+                  <TableHead>
+                    {dict.dashboard.shipping.columns.methodName}
+                  </TableHead>
+                  <TableHead>
+                    {dict.dashboard.shipping.columns.shippingFee}
+                  </TableHead>
+                  <TableHead>
+                    {dict.dashboard.shipping.columns.freeMinSpend}
+                  </TableHead>
+                  <TableHead>
+                    {dict.dashboard.shipping.columns.deliverySla}
+                  </TableHead>
+                  <TableHead>
+                    {dict.dashboard.shipping.columns.status}
+                  </TableHead>
+                  <TableHead className="text-right">
+                    {dict.dashboard.shipping.columns.actions}
+                  </TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -107,7 +124,9 @@ export default function DashboardShippingPage() {
                     <TableCell className="font-medium">{rate.name}</TableCell>
                     <TableCell>
                       {Number(rate.price) === 0 ? (
-                        <Badge variant="secondary">Free</Badge>
+                        <Badge variant="secondary">
+                          {dict.dashboard.shipping.free}
+                        </Badge>
                       ) : (
                         formatTHB(Number(rate.price))
                       )}
@@ -122,8 +141,8 @@ export default function DashboardShippingPage() {
                     </TableCell>
                     <TableCell>
                       {rate.minDays === rate.maxDays
-                        ? `${rate.minDays} days`
-                        : `${rate.minDays}–${rate.maxDays} days`}
+                        ? `${rate.minDays} ${dict.dashboard.shipping.days}`
+                        : `${rate.minDays}–${rate.maxDays} ${dict.dashboard.shipping.days}`}
                     </TableCell>
                     <TableCell>
                       <div className="flex items-center gap-2">
@@ -137,7 +156,9 @@ export default function DashboardShippingPage() {
                         <Badge
                           variant={rate.isActive ? "default" : "secondary"}
                         >
-                          {rate.isActive ? "Active" : "Inactive"}
+                          {rate.isActive
+                            ? dict.shares.status.active
+                            : dict.shares.status.inactive}
                         </Badge>
                       </div>
                     </TableCell>
@@ -149,7 +170,7 @@ export default function DashboardShippingPage() {
                         className="cursor-pointer gap-1.5"
                       >
                         <Pencil className="h-3.5 w-3.5" />
-                        Edit
+                        {dict.shares.actions.edit}
                       </Button>
                     </TableCell>
                   </TableRow>

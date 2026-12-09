@@ -1,10 +1,12 @@
 import { useNavigate } from "react-router-dom"
 import { LayoutGrid } from "lucide-react"
+import { useLanguage } from "@/context/LanguageContext"
 import { useStorefrontCategoriesQuery } from "../useHubs"
 import { Skeleton } from "@/components/ui/skeleton"
 
 function CategorySection() {
   const navigate = useNavigate()
+  const { dict } = useLanguage()
   const { data, isLoading } = useStorefrontCategoriesQuery(10)
   const categories = data?.data ?? []
 
@@ -12,7 +14,7 @@ function CategorySection() {
     <section className="flex flex-col gap-6">
       <div className="flex items-center justify-between">
         <h2 className="text-xl font-bold tracking-tight sm:text-2xl">
-          Browse By Category
+          {dict.storefront.home.browseByCategory}
         </h2>
       </div>
 
@@ -24,7 +26,7 @@ function CategorySection() {
         </div>
       ) : categories.length === 0 ? (
         <div className="rounded-xl border border-dashed py-8 text-center text-xs text-muted-foreground">
-          No categories available
+          {dict.storefront.home.noCategories}
         </div>
       ) : (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-5 lg:grid-cols-10">

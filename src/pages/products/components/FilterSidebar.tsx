@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { ChevronDown, ChevronUp, Search } from "lucide-react"
 
+import { useLanguage } from "@/context/LanguageContext"
 import { Input } from "@/components/ui/input"
 import { Checkbox } from "@/components/ui/checkbox"
 import type { StorefrontCategoryItem } from "@/services/storefront.services"
@@ -22,6 +23,8 @@ function FilterSidebar({
   onPriceChange,
   isLoadingCategories = false,
 }: FilterSidebarProps) {
+  const { dict } = useLanguage()
+  const p = dict.storefront.products
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({
     price: true,
     category: true,
@@ -49,7 +52,7 @@ function FilterSidebar({
           onClick={() => toggleSection("price")}
           className="flex w-full items-center justify-between text-left text-sm font-bold text-foreground cursor-pointer"
         >
-          <span>Price</span>
+          <span>{p.price}</span>
           {openSections.price ? (
             <ChevronUp className="size-4 text-muted-foreground" />
           ) : (
@@ -60,7 +63,9 @@ function FilterSidebar({
         {openSections.price && (
           <div className="mt-4 flex items-center gap-2">
             <div className="flex-1">
-              <span className="text-[10px] text-muted-foreground">From</span>
+              <span className="text-[10px] text-muted-foreground">
+                {p.from}
+              </span>
               <Input
                 type="number"
                 value={priceRange[0]}
@@ -74,7 +79,7 @@ function FilterSidebar({
             <span className="mt-4 text-muted-foreground">-</span>
 
             <div className="flex-1">
-              <span className="text-[10px] text-muted-foreground">To</span>
+              <span className="text-[10px] text-muted-foreground">{p.to}</span>
               <Input
                 type="number"
                 value={priceRange[1]}
@@ -95,7 +100,7 @@ function FilterSidebar({
           onClick={() => toggleSection("category")}
           className="flex w-full items-center justify-between text-left text-sm font-bold text-foreground cursor-pointer"
         >
-          <span>Categories</span>
+          <span>{p.categories}</span>
           {openSections.category ? (
             <ChevronUp className="size-4 text-muted-foreground" />
           ) : (
@@ -108,7 +113,7 @@ function FilterSidebar({
             <div className="relative">
               <Search className="absolute left-2.5 top-2.5 size-3.5 text-muted-foreground" />
               <Input
-                placeholder="Search category"
+                placeholder={p.searchCategory}
                 value={categorySearch}
                 onChange={(e) => setCategorySearch(e.target.value)}
                 className="h-8 pl-8 text-xs bg-muted/40 rounded-lg"
@@ -117,9 +122,11 @@ function FilterSidebar({
 
             <div className="flex max-h-56 flex-col overflow-y-auto pr-1">
               {isLoadingCategories ? (
-                <p className="py-2 text-muted-foreground">Loading...</p>
+                <p className="py-2 text-muted-foreground">
+                  {dict.shares.actions.loading}
+                </p>
               ) : filteredCategories.length === 0 ? (
-                <p className="py-2 text-muted-foreground">No categories</p>
+                <p className="py-2 text-muted-foreground">{p.noCategories}</p>
               ) : (
                 filteredCategories.map((category) => {
                   const isChecked = selectedCategories.includes(category.id)
