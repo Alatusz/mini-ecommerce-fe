@@ -12,9 +12,12 @@ import {
   Store,
   ChevronRight,
   FileText,
+  History,
+  Palette,
 } from "lucide-react"
 
 import Logo from "@/assets/alatusz-logo.svg"
+import { useAuth } from "@/context/AuthContext"
 import { useLanguage } from "@/context/LanguageContext"
 import {
   Sidebar,
@@ -43,6 +46,7 @@ export function DashboardSidebar({
   setActiveMenu,
 }: DashboardSidebarProps = {}) {
   const location = useLocation()
+  const { user } = useAuth()
   const { dict } = useLanguage()
   const s = dict.sidebar
   const [isSettingsOpen, setIsSettingsOpen] = useState(() =>
@@ -71,6 +75,10 @@ export function DashboardSidebar({
       activeMenu = "customers"
     } else if (location.pathname.startsWith("/dashboard/settings/cms")) {
       activeMenu = "cms"
+    } else if (
+      location.pathname.startsWith("/dashboard/settings/activity-log")
+    ) {
+      activeMenu = "activityLog"
     } else if (location.pathname.startsWith("/dashboard/settings")) {
       activeMenu = "settings"
     } else {
@@ -215,11 +223,11 @@ export function DashboardSidebar({
                   <SidebarMenuButton
                     isActive={activeMenu === "shipping"}
                     onClick={() => setActiveMenu?.("shipping")}
-                    tooltip="Shipping Methods & Rates"
+                    tooltip={s.items.shipping}
                     className="cursor-pointer"
                   >
                     <Truck className="size-4" />
-                    <span>Shipping Rates</span>
+                    <span>{s.items.shipping}</span>
                   </SidebarMenuButton>
                 </Link>
               </SidebarMenuItem>
@@ -248,7 +256,11 @@ export function DashboardSidebar({
 
               <SidebarMenuItem>
                 <SidebarMenuButton
-                  isActive={activeMenu === "settings" || activeMenu === "cms"}
+                  isActive={
+                    activeMenu === "settings" ||
+                    activeMenu === "cms" ||
+                    activeMenu === "activityLog"
+                  }
                   onClick={() => setIsSettingsOpen((prev) => !prev)}
                   tooltip={s.items.settings}
                   className="cursor-pointer"
@@ -271,7 +283,8 @@ export function DashboardSidebar({
                         render={<Link to="/dashboard/settings" />}
                         onClick={() => setActiveMenu?.("settings")}
                       >
-                        <span>{s.items.settings}</span>
+                        <Palette className="size-3.5" />
+                        <span>{s.items.themeSettings}</span>
                       </SidebarMenuSubButton>
                     </SidebarMenuSubItem>
                     <SidebarMenuSubItem>
@@ -284,6 +297,20 @@ export function DashboardSidebar({
                         <span>{s.items.cms}</span>
                       </SidebarMenuSubButton>
                     </SidebarMenuSubItem>
+                    {user?.role === "admin" && (
+                      <SidebarMenuSubItem>
+                        <SidebarMenuSubButton
+                          isActive={activeMenu === "activityLog"}
+                          render={
+                            <Link to="/dashboard/settings/activity-log" />
+                          }
+                          onClick={() => setActiveMenu?.("activityLog")}
+                        >
+                          <History className="size-3.5" />
+                          <span>{s.items.activityLog}</span>
+                        </SidebarMenuSubButton>
+                      </SidebarMenuSubItem>
+                    )}
                   </SidebarMenuSub>
                 )}
               </SidebarMenuItem>

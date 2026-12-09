@@ -69,6 +69,10 @@ export function DashboardNavbar({
       activeMenu = "customers"
     } else if (location.pathname.startsWith("/dashboard/settings/cms")) {
       activeMenu = "cms"
+    } else if (
+      location.pathname.startsWith("/dashboard/settings/activity-log")
+    ) {
+      activeMenu = "activityLog"
     } else if (location.pathname.startsWith("/dashboard/settings")) {
       activeMenu = "settings"
     } else {
@@ -185,6 +189,30 @@ export function DashboardNavbar({
                   <BreadcrumbPage>{n.breadcrumbs.editCoupon}</BreadcrumbPage>
                 </BreadcrumbItem>
               </>
+            ) : location.pathname === "/dashboard/shipping/create" ? (
+              <>
+                <BreadcrumbItem>
+                  <BreadcrumbLink render={<Link to="/dashboard/shipping" />}>
+                    {n.titles.shipping}
+                  </BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator />
+                <BreadcrumbItem>
+                  <BreadcrumbPage>{n.breadcrumbs.createShipping}</BreadcrumbPage>
+                </BreadcrumbItem>
+              </>
+            ) : location.pathname.startsWith("/dashboard/shipping/edit") ? (
+              <>
+                <BreadcrumbItem>
+                  <BreadcrumbLink render={<Link to="/dashboard/shipping" />}>
+                    {n.titles.shipping}
+                  </BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator />
+                <BreadcrumbItem>
+                  <BreadcrumbPage>{n.breadcrumbs.editShipping}</BreadcrumbPage>
+                </BreadcrumbItem>
+              </>
             ) : location.pathname.startsWith("/dashboard/settings/cms") ? (
               <>
                 <BreadcrumbItem>
@@ -195,6 +223,20 @@ export function DashboardNavbar({
                 <BreadcrumbSeparator />
                 <BreadcrumbItem>
                   <BreadcrumbPage>{n.titles.cms}</BreadcrumbPage>
+                </BreadcrumbItem>
+              </>
+            ) : location.pathname.startsWith(
+                "/dashboard/settings/activity-log"
+              ) ? (
+              <>
+                <BreadcrumbItem>
+                  <BreadcrumbLink render={<Link to="/dashboard/settings" />}>
+                    {n.titles.settings}
+                  </BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator />
+                <BreadcrumbItem>
+                  <BreadcrumbPage>{n.titles.activityLog}</BreadcrumbPage>
                 </BreadcrumbItem>
               </>
             ) : (

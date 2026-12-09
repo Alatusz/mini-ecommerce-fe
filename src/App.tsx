@@ -27,6 +27,7 @@ import DashboardShippingCreatePage from "@/pages/dashboard/shipping/create/Index
 import DashboardShippingEditPage from "@/pages/dashboard/shipping/edit/Index"
 import DashboardSettingsPage from "@/pages/dashboard/settings/Index"
 import DashboardCmsPage from "@/pages/dashboard/cms/Index"
+import DashboardActivityLogPage from "@/pages/dashboard/activity-log/Index"
 import { RequireAuth, GuestOnly } from "@/components/guards/AuthGuard"
 
 const NotFoundPage = () => (
@@ -85,6 +86,12 @@ export function App() {
           />
           <Route path="settings" element={<DashboardSettingsPage />} />
           <Route path="settings/cms" element={<DashboardCmsPage />} />
+          <Route element={<RequireAuth allowedRoles={["admin"]} />}>
+            <Route
+              path="settings/activity-log"
+              element={<DashboardActivityLogPage />}
+            />
+          </Route>
         </Route>
       </Route>
 
