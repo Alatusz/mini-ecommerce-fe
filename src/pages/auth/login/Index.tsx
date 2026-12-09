@@ -13,21 +13,22 @@ import {
 import { Input } from "@/components/ui/input"
 import Google from "@/assets/google.svg"
 
+import { useLanguage } from "@/context/LanguageContext"
 import { useLogin } from "./useHooks"
 import { Field, FieldError, FieldLabel } from "@/components/ui/field"
 import { Separator } from "@/components/ui/separator"
 
 function LoginPage() {
+  const { dict } = useLanguage()
+  const t = dict.auth.login
   const { control, handleSubmit, isSubmitting } = useLogin()
 
   return (
     <div className="flex min-h-screen items-center justify-center px-4">
       <Card className="w-full max-w-sm shadow-sm">
         <CardHeader className="text-center">
-          <CardTitle className="text-2xl font-bold">Login</CardTitle>
-          <CardDescription>
-            Enter your email below to login to your account
-          </CardDescription>
+          <CardTitle className="text-2xl font-bold">{t.title}</CardTitle>
+          <CardDescription>{t.subtitle}</CardDescription>
         </CardHeader>
 
         <CardContent>
@@ -37,7 +38,7 @@ function LoginPage() {
               control={control}
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel htmlFor={field.name}>Email</FieldLabel>
+                  <FieldLabel htmlFor={field.name}>{t.email}</FieldLabel>
                   <Input
                     {...field}
                     id={field.name}
@@ -57,7 +58,7 @@ function LoginPage() {
               control={control}
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel htmlFor={field.name}>Password</FieldLabel>
+                  <FieldLabel htmlFor={field.name}>{t.password}</FieldLabel>
                   <Input
                     {...field}
                     id={field.name}
@@ -73,7 +74,7 @@ function LoginPage() {
               )}
             />
             <Button type="submit" className="w-full" disabled={isSubmitting}>
-              {isSubmitting ? "Logging in..." : "Login"}
+              {isSubmitting ? t.submitting : t.submit}
             </Button>
           </form>
 
@@ -91,9 +92,9 @@ function LoginPage() {
         </CardContent>
 
         <CardFooter className="justify-center border-t text-sm text-muted-foreground">
-          Don't have an account?{" "}
+          {t.noAccount}{" "}
           <Link to="/register" className="ml-1 text-primary hover:underline">
-            Sign up
+            {t.signUpLink}
           </Link>
         </CardFooter>
       </Card>

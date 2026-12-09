@@ -5,6 +5,7 @@ import { Link } from "react-router-dom"
 import { ArrowRight } from "lucide-react"
 
 // Hooks
+import { useLanguage } from "@/context/LanguageContext"
 import { mapProductToCard, useStorefrontProductsQuery } from "../useHubs"
 
 // Components
@@ -12,6 +13,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 import ProductCard from "./ProductCard"
 
 function ProductSection() {
+  const { dict } = useLanguage()
   const { data, isLoading } = useStorefrontProductsQuery({ limit: 6 })
   const products = (data?.data ?? []).map(mapProductToCard).slice(0, 6)
 
@@ -19,14 +21,14 @@ function ProductSection() {
     <section className="flex flex-col gap-6">
       <div className="flex items-center justify-between">
         <h2 className="text-xl font-bold tracking-tight sm:text-2xl">
-          Products
+          {dict.storefront.home.productsTitle}
         </h2>
 
         <Link
           to="/products"
           className="flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground"
         >
-          <span>View all</span>
+          <span>{dict.shares.actions.viewAll}</span>
           <ArrowRight className="size-3.5" />
         </Link>
       </div>
@@ -39,7 +41,7 @@ function ProductSection() {
         </div>
       ) : products.length === 0 ? (
         <div className="rounded-xl border border-dashed py-10 text-center text-xs text-muted-foreground">
-          No products available
+          {dict.storefront.home.noProducts}
         </div>
       ) : (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">

@@ -5,12 +5,15 @@ import { Link } from "react-router-dom"
 import { Clock, Mail, MapPin, Phone } from "lucide-react"
 
 // Hooks
+import { useLanguage } from "@/context/LanguageContext"
 import { useCmsContent } from "@/hooks/use-cmsHubs"
 
 // Assets
 import Logo from "@/assets/alatusz-logo.svg"
 
 function Footer() {
+  const { dict } = useLanguage()
+  const f = dict.storefront.footer
   const { getLabel, getUrl } = useCmsContent()
 
   return (
@@ -40,7 +43,7 @@ function Footer() {
           {/* 2. Shop */}
           <div className="space-y-3">
             <h3 className="text-xs font-semibold tracking-wider text-foreground uppercase">
-              Shop
+              {f.shop}
             </h3>
             <ul className="space-y-2 text-xs text-muted-foreground">
               <li>
@@ -81,7 +84,7 @@ function Footer() {
           {/* 3. Support & Policies */}
           <div className="space-y-3">
             <h3 className="text-xs font-semibold tracking-wider text-foreground uppercase">
-              Support &amp; Policies
+              {f.supportPolicies}
             </h3>
             <ul className="space-y-2 text-xs text-muted-foreground">
               <li>
@@ -122,7 +125,7 @@ function Footer() {
           {/* 4. Contact */}
           <div className="space-y-3">
             <h3 className="text-xs font-semibold tracking-wider text-foreground uppercase">
-              Contact Us
+              {f.contactUs}
             </h3>
             <ul className="space-y-2.5 text-xs text-muted-foreground">
               <li className="flex items-center gap-2">

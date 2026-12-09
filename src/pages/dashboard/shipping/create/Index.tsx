@@ -3,9 +3,11 @@ import { ArrowLeft } from "lucide-react"
 import { PageContent } from "@/components/common/PageContent"
 import { Button } from "@/components/ui/button"
 import { ShippingRateForm } from "../common/ShippingRateForm"
+import { useLanguage } from "@/context/LanguageContext"
 import { useShippingCreate } from "./useHooks"
 
 export default function DashboardShippingCreatePage() {
+  const { dict } = useLanguage()
   const { control, isSubmitting, handleSubmit, handleCancel } =
     useShippingCreate()
 
@@ -15,10 +17,10 @@ export default function DashboardShippingCreatePage() {
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-lg font-semibold tracking-tight text-foreground">
-              New Shipping Rate
+              {dict.dashboard.shipping.createTitle}
             </h1>
             <p className="text-xs text-muted-foreground">
-              Add a delivery carrier, fee, and free-shipping threshold.
+              {dict.dashboard.shipping.createDesc}
             </p>
           </div>
           <Link to="/dashboard/shipping">
@@ -28,7 +30,7 @@ export default function DashboardShippingCreatePage() {
               className="h-7 cursor-pointer gap-1.5 text-xs text-muted-foreground hover:text-foreground"
             >
               <ArrowLeft className="size-3.5" />
-              <span>Shipping Rates</span>
+              <span>{dict.dashboard.shipping.title}</span>
             </Button>
           </Link>
         </div>
@@ -36,7 +38,7 @@ export default function DashboardShippingCreatePage() {
         <ShippingRateForm
           control={control}
           isSubmitting={isSubmitting}
-          submitLabel="Create Shipping Rate"
+          submitLabel={dict.dashboard.shipping.createTitle}
           onSubmit={handleSubmit}
           onCancel={handleCancel}
         />

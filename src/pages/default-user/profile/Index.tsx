@@ -18,6 +18,7 @@ import {
   Clock,
 } from "lucide-react"
 
+import { useLanguage } from "@/context/LanguageContext"
 import { useUserProfile } from "./useHooks"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -34,6 +35,8 @@ import {
 } from "@/components/ui/dialog"
 
 export default function UserProfilePage() {
+  const { dict } = useLanguage()
+  const p = dict.storefront.profile
   const {
     user,
     profile,
@@ -113,7 +116,9 @@ export default function UserProfilePage() {
                 {memberSince && (
                   <p className="flex items-center justify-center gap-1.5 text-[11px] text-muted-foreground sm:justify-start">
                     <Clock className="size-3" />
-                    <span>เป็นสมาชิกตั้งแต่ {memberSince}</span>
+                    <span>
+                      {p.memberSince} {memberSince}
+                    </span>
                   </p>
                 )}
               </div>
@@ -127,7 +132,7 @@ export default function UserProfilePage() {
                   className="h-9 cursor-pointer gap-1.5 text-xs"
                 >
                   <ShoppingBag className="size-3.5" />
-                  <span>เลือกซื้อสินค้า</span>
+                  <span>{p.browseProducts}</span>
                 </Button>
               </Link>
             </div>
@@ -147,7 +152,7 @@ export default function UserProfilePage() {
           }`}
         >
           <UserIcon className="size-4" />
-          <span>ข้อมูลส่วนตัว</span>
+          <span>{p.personalInfo}</span>
         </button>
 
         <button
@@ -160,7 +165,9 @@ export default function UserProfilePage() {
           }`}
         >
           <MapPin className="size-4" />
-          <span>ที่อยู่จัดส่ง ({addresses.length})</span>
+          <span>
+            {p.addresses} ({addresses.length})
+          </span>
         </button>
 
         <button
@@ -173,7 +180,7 @@ export default function UserProfilePage() {
           }`}
         >
           <Lock className="size-4" />
-          <span>ความปลอดภัย & รหัสผ่าน</span>
+          <span>{p.security}</span>
         </button>
       </div>
 

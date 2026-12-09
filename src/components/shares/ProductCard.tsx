@@ -2,6 +2,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom"
 import { Star, ShoppingCart } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useAuth } from "@/context/AuthContext"
+import { useLanguage } from "@/context/LanguageContext"
 import { useAddToCartMutation } from "@/hooks/use-cartHubs"
 import { showToast } from "@/lib/toast"
 
@@ -27,6 +28,7 @@ interface ProductCardProps {
 
 function ProductCard({ product }: ProductCardProps) {
   const { user } = useAuth()
+  const { dict } = useLanguage()
   const navigate = useNavigate()
   const location = useLocation()
   const addToCartMutation = useAddToCartMutation()
@@ -103,10 +105,10 @@ function ProductCard({ product }: ProductCardProps) {
             <ShoppingCart className="size-3.5" />
             <span>
               {isOutOfStock
-                ? "Out of Stock"
+                ? dict.storefront.products.outOfStock
                 : addToCartMutation.isPending
-                  ? "Adding..."
-                  : "Add to Cart"}
+                  ? dict.storefront.products.adding
+                  : dict.storefront.products.addToCart}
             </span>
           </Button>
         </div>

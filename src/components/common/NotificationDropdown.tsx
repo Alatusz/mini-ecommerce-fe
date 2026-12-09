@@ -7,6 +7,7 @@ import { Bell, Check } from "lucide-react"
 
 // Hooks
 import { useAuth } from "@/context/AuthContext"
+import { useLanguage } from "@/context/LanguageContext"
 import {
   useNotificationsQuery,
   useReadAllNotificationsMutation,
@@ -27,6 +28,8 @@ import {
 
 export function NotificationDropdown() {
   const { user } = useAuth()
+  const { dict } = useLanguage()
+  const nt = dict.notifications
   const navigate = useNavigate()
 
   const { data: notificationRes, isLoading } = useNotificationsQuery(
@@ -61,7 +64,7 @@ export function NotificationDropdown() {
             variant="ghost"
             size="icon-sm"
             className="relative cursor-pointer text-muted-foreground hover:text-foreground"
-            title={`Notifications (${unreadCount} unread)`}
+            title={`${nt.title} (${unreadCount})`}
           >
             <Bell className="size-4" />
             <NotificationBadge count={unreadCount} />
@@ -76,11 +79,11 @@ export function NotificationDropdown() {
         <div className="flex items-center justify-between border-b border-border/60 bg-muted/30 px-4 py-3">
           <div className="flex items-center gap-2">
             <span className="text-xs font-semibold text-foreground">
-              Notifications
+              {nt.title}
             </span>
             {unreadCount > 0 && (
               <span className="rounded-full bg-red-500/15 px-2 py-0.5 text-[10px] font-bold text-red-600 dark:text-red-400">
-                {unreadCount} new
+                {unreadCount} {nt.new}
               </span>
             )}
           </div>
@@ -90,10 +93,10 @@ export function NotificationDropdown() {
               onClick={handleMarkAllAsRead}
               disabled={readAllNotificationsMutation.isPending}
               className="flex cursor-pointer items-center gap-1 text-[11px] font-medium text-muted-foreground transition-colors hover:text-foreground disabled:opacity-50"
-              title="Mark all as read"
+              title={nt.markAllRead}
             >
               <Check className="size-3" />
-              <span>Mark all read</span>
+              <span>{nt.markAllRead}</span>
             </button>
           )}
         </div>
@@ -101,11 +104,11 @@ export function NotificationDropdown() {
         <div className="max-h-72 divide-y divide-border/40 overflow-y-auto">
           {isLoading ? (
             <div className="p-4 text-center text-xs text-muted-foreground">
-              Loading notifications...
+              {nt.loading}
             </div>
           ) : notifications.length === 0 ? (
             <div className="p-6 text-center text-xs text-muted-foreground">
-              No notifications yet
+              {nt.empty}
             </div>
           ) : (
             notifications.map((item) => (

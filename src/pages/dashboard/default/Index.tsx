@@ -5,6 +5,7 @@ import { SalesAreaChart } from "./common/SalesAreaChart"
 import { CategoryRankedBar } from "./common/CategoryRankedBar"
 import { RecentOrdersCard } from "./common/RecentOrdersCard"
 import { TopProductsCard } from "./common/TopProductsCard"
+import { useLanguage } from "@/context/LanguageContext"
 import { useDashboardDefault } from "./useHooks"
 import type { ChartConfig } from "@/components/ui/chart"
 
@@ -23,6 +24,7 @@ const chartConfig = {
 } satisfies ChartConfig
 
 export default function DashboardPage() {
+  const { dict } = useLanguage()
   const { dashboardOverview, handleDateRangeChange } = useDashboardDefault()
 
 
@@ -30,9 +32,11 @@ export default function DashboardPage() {
     <PageContent>
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Dashboard</h1>
+          <h1 className="text-2xl font-bold tracking-tight">
+            {dict.dashboard.overview.title}
+          </h1>
           <p className="text-sm text-muted-foreground">
-            Overview of your store performance.
+            {dict.dashboard.overview.description}
           </p>
         </div>
         <DateRangeFilter onChange={handleDateRangeChange} />

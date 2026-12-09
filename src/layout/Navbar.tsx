@@ -12,6 +12,7 @@ import {
 
 import Logo from "@/assets/alatusz-logo.svg"
 import { useAuth } from "@/context/AuthContext"
+import { useLanguage } from "@/context/LanguageContext"
 import {
   useMyCartQuery,
   useRemoveCartItemMutation,
@@ -43,10 +44,14 @@ import {
   DrawerTrigger,
 } from "@/components/ui/drawer"
 import ThemeToggle from "@/components/shares/Theme-toggle"
+import LanguageToggle from "@/components/shares/Language-toggle"
 import { NotificationDropdown } from "@/components/common/NotificationDropdown"
 
 function Navbar() {
   const { user, logout, isLoading } = useAuth()
+  const { dict } = useLanguage()
+  const nav = dict.storefront.navbar
+  const a = dict.shares.actions
   const isMobile = useIsMobile()
   const { data: cartRes, isLoading: isCartLoading } = useMyCartQuery()
   const updateQtyMutation = useUpdateCartQtyMutation()
@@ -76,19 +81,19 @@ function Navbar() {
             to="/"
             className="text-muted-foreground hover:text-foreground transition-colors"
           >
-            หน้าแรก
+            {nav.home}
           </Link>
           <Link
             to="/products"
             className="text-muted-foreground hover:text-foreground transition-colors"
           >
-            สินค้าทั้งหมด
+            {nav.products}
           </Link>
           <Link
             to="/my-orders"
             className="text-muted-foreground hover:text-foreground transition-colors"
           >
-            คำสั่งซื้อของฉัน
+            {nav.myOrders}
           </Link>
         </div>
       </div>
@@ -106,8 +111,8 @@ function Navbar() {
                 variant="ghost"
                 size="icon"
                 className="relative cursor-pointer"
-                aria-label="ตะกร้าสินค้า"
-                title="ตะกร้าสินค้า"
+                aria-label={nav.cart}
+                title={nav.cart}
               >
                 <ShoppingCart className="h-5 w-5" />
                 {totalItems > 0 && (
@@ -122,7 +127,7 @@ function Navbar() {
             <DrawerHeader>
               <DrawerTitle className="flex items-center gap-2">
                 <ShoppingCart className="h-4 w-4" />
-                ตะกร้าสินค้า
+                {nav.cart}
                 <Badge variant="secondary" className="ml-auto font-normal">
                   {totalItems} ชิ้น
                 </Badge>
@@ -239,10 +244,10 @@ function Navbar() {
                   <ShoppingCart className="h-6 w-6" />
                 </div>
                 <p className="text-sm font-medium text-foreground">
-                  ไม่มีสินค้าในตะกร้า
+                  {nav.cartEmpty}
                 </p>
                 <p className="mt-1 text-xs text-muted-foreground">
-                  เลือกช้อปสินค้าที่ชอบแล้วเพิ่มลงในตะกร้าได้เลย
+                  {nav.cartEmptyDesc}
                 </p>
               </div>
             )}
@@ -250,7 +255,7 @@ function Navbar() {
             <DrawerFooter>
               {cartItems.length > 0 && (
                 <div className="mb-1 flex items-center justify-between text-sm font-semibold">
-                  <span className="text-muted-foreground">รวมทั้งหมด</span>
+                  <span className="text-muted-foreground">{nav.subtotal}</span>
                   <span className="tabular-nums">
                     ฿{totalPrice.toLocaleString()}
                   </span>
@@ -261,7 +266,7 @@ function Navbar() {
                   <DrawerClose
                     render={
                       <Button className="w-full cursor-pointer">
-                        ดำเนินการสั่งซื้อ
+                        {nav.proceedCheckout}
                       </Button>
                     }
                   />
@@ -270,7 +275,7 @@ function Navbar() {
               <DrawerClose
                 render={
                   <Button variant="outline" className="w-full cursor-pointer">
-                    ปิด
+                    {a.close}
                   </Button>
                 }
               />
@@ -280,6 +285,7 @@ function Navbar() {
 
         {user && <NotificationDropdown />}
 
+        <LanguageToggle />
         <ThemeToggle />
 
         {isLoading ? (
@@ -307,13 +313,13 @@ function Navbar() {
                 <Link to="/profile">
                   <DropdownMenuItem className="cursor-pointer">
                     <UserIcon />
-                    โปรไฟล์ของฉัน
+                    {nav.profile}
                   </DropdownMenuItem>
                 </Link>
                 <Link to="/my-orders">
                   <DropdownMenuItem className="cursor-pointer">
                     <ShoppingBag />
-                    ประวัติการสั่งซื้อ
+                    {nav.orderHistory}
                   </DropdownMenuItem>
                 </Link>
 
@@ -321,7 +327,7 @@ function Navbar() {
                   <Link to="/dashboard">
                     <DropdownMenuItem className="cursor-pointer">
                       <LayoutDashboard />
-                      จัดการระบบ
+                      {nav.dashboard}
                     </DropdownMenuItem>
                   </Link>
                 )}
@@ -331,7 +337,7 @@ function Navbar() {
 
               <DropdownMenuItem variant="destructive" onClick={logout}>
                 <LogOut />
-                ออกจากระบบ
+                {nav.logout}
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -339,11 +345,11 @@ function Navbar() {
           <div className="flex items-center gap-2">
             <Link to="/login">
               <Button variant="ghost" size="sm">
-                เข้าสู่ระบบ
+                {nav.login}
               </Button>
             </Link>
             <Link to="/register">
-              <Button size="sm">สมัครสมาชิก</Button>
+              <Button size="sm">{nav.register}</Button>
             </Link>
           </div>
         )}

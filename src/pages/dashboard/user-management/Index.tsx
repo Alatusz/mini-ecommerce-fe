@@ -1,10 +1,12 @@
 import { PageContent } from "@/components/common/PageContent"
+import { useLanguage } from "@/context/LanguageContext"
 import { useUserManagement } from "./useHooks"
 import { UserStatsGrid } from "./common/UserStatsGrid"
 import { UserTable } from "./common/UserTable"
 import { UserDeleteDialog } from "./common/UserDeleteDialog"
 
 export default function DashboardUserManagementPage() {
+  const { dict } = useLanguage()
   const {
     users,
     total,
@@ -28,9 +30,11 @@ export default function DashboardUserManagementPage() {
     <PageContent>
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Users</h1>
+          <h1 className="text-2xl font-bold tracking-tight">
+            {dict.dashboard.customers.title}
+          </h1>
           <p className="text-sm text-muted-foreground">
-            Manage customer, staff, and administrator accounts.
+            {dict.dashboard.customers.description}
           </p>
         </div>
       </div>

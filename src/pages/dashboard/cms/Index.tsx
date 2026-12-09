@@ -14,6 +14,7 @@ import {
 } from "lucide-react"
 
 // Hooks
+import { useLanguage } from "@/context/LanguageContext"
 import { useCmsPage } from "./useHooks"
 import { CMS_GROUP_OPTIONS, CMS_TYPE_OPTIONS } from "./useHubs"
 
@@ -58,6 +59,10 @@ const TYPE_META: Record<CmsType, { label: string; icon: typeof Type }> = {
 }
 
 export default function DashboardCmsPage() {
+  const { dict } = useLanguage()
+  const t = dict.dashboard.cms
+  const a = dict.shares.actions
+
   const {
     items,
     isLoading,
@@ -87,17 +92,16 @@ export default function DashboardCmsPage() {
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1">
             <h1 className="text-xl font-bold tracking-tight text-foreground">
-              Content Management System
+              {t.title}
             </h1>
             <p className="text-xs text-muted-foreground">
-              Manage bilingual storefront text, links, and banner images by
-              section key.
+              {t.description}
             </p>
           </div>
 
           <Button onClick={openCreateDialog} className="cursor-pointer gap-1.5">
             <Plus className="size-4" />
-            <span>Add CMS Key</span>
+            <span>{t.addKey}</span>
           </Button>
         </div>
 
@@ -110,7 +114,7 @@ export default function DashboardCmsPage() {
             onClick={() => setSelectedGroup("all")}
             className="cursor-pointer"
           >
-            All
+            {t.allGroups}
           </Button>
           {CMS_GROUP_OPTIONS.map((group) => (
             <Button
@@ -121,7 +125,7 @@ export default function DashboardCmsPage() {
               onClick={() => setSelectedGroup(group.value)}
               className="cursor-pointer"
             >
-              {group.label}
+              {t.groups[group.value] ?? group.label}
             </Button>
           ))}
         </div>
@@ -138,7 +142,7 @@ export default function DashboardCmsPage() {
             ) : isError ? (
               <div className="flex flex-col items-center justify-center gap-3 py-12 text-center">
                 <p className="text-sm font-medium text-foreground">
-                  Failed to load CMS entries
+                  {t.errorTitle}
                 </p>
                 <Button
                   variant="outline"
@@ -147,7 +151,7 @@ export default function DashboardCmsPage() {
                   className="cursor-pointer gap-1.5"
                 >
                   <RefreshCw className="size-3.5" />
-                  <span>Retry</span>
+                  <span>{a.retry}</span>
                 </Button>
               </div>
             ) : items.length === 0 ? (
@@ -157,11 +161,10 @@ export default function DashboardCmsPage() {
                 </div>
                 <div className="space-y-1">
                   <p className="text-sm font-medium text-foreground">
-                    No CMS content found
+                    {t.emptyTitle}
                   </p>
                   <p className="text-xs text-muted-foreground">
-                    Create your first CMS key to manage storefront copy, links,
-                    or banners.
+                    {t.emptyDesc}
                   </p>
                 </div>
                 <Button
@@ -170,7 +173,7 @@ export default function DashboardCmsPage() {
                   className="cursor-pointer gap-1.5"
                 >
                   <Plus className="size-3.5" />
-                  <span>Add CMS Key</span>
+                  <span>{t.addKey}</span>
                 </Button>
               </div>
             ) : (
@@ -178,19 +181,19 @@ export default function DashboardCmsPage() {
                 <Table>
                   <TableHeader>
                     <TableRow>
-                      <TableHead className="w-[160px]">Group</TableHead>
-                      <TableHead className="w-[180px]">Key</TableHead>
-                      <TableHead>Thai Label</TableHead>
-                      <TableHead>English Label</TableHead>
-                      <TableHead className="w-[90px]">Type</TableHead>
+                      <TableHead className="w-[160px]">{t.columns.group}</TableHead>
+                      <TableHead className="w-[180px]">{t.columns.key}</TableHead>
+                      <TableHead>{t.columns.labelTh}</TableHead>
+                      <TableHead>{t.columns.labelEn}</TableHead>
+                      <TableHead className="w-[90px]">{t.columns.type}</TableHead>
                       <TableHead className="w-[80px] text-right">
-                        Action
+                        {t.columns.action}
                       </TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
                     {items.map((item) => {
-                      const meta = TYPE_META[item.type] ?? TYPE_META.text
+                      const typeLabel = t.types[item.type] ?? TYPE_META[item.type]?.label ?? item.type
 
                       return (
                         <TableRow key={item.key}>
@@ -207,7 +210,7 @@ export default function DashboardCmsPage() {
                             {item.labelEn}
                           </TableCell>
                           <TableCell className="text-xs text-foreground">
-                            {meta.label}
+                            {typeLabel}
                           </TableCell>
                           <TableCell className="text-right">
                             <Button
@@ -218,7 +221,7 @@ export default function DashboardCmsPage() {
                               className="cursor-pointer gap-1"
                             >
                               <Pencil className="size-3.5" />
-                              <span>Edit</span>
+                              <span>{a.edit}</span>
                             </Button>
                           </TableCell>
                         </TableRow>
@@ -241,12 +244,10 @@ export default function DashboardCmsPage() {
           <DialogContent className="sm:max-w-lg">
             <DialogHeader>
               <DialogTitle>
-                {editingItem ? `Edit ${editingItem.key}` : "Add CMS Key"}
+                {editingItem ? `${t.editPrefix} ${editingItem.key}` : t.addKey}
               </DialogTitle>
               <DialogDescription>
-                {editingItem
-                  ? "Update labels, content type, or media for this CMS key."
-                  : "Create a new CMS entry. Existing keys will be updated automatically."}
+                {editingItem ? t.editDialogDesc : t.createDialogDesc}
               </DialogDescription>
             </DialogHeader>
 
@@ -254,7 +255,7 @@ export default function DashboardCmsPage() {
               {/* Key & Group */}
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div className="space-y-1.5">
-                  <Label htmlFor="cms-key">Key</Label>
+                  <Label htmlFor="cms-key">{t.form.key}</Label>
                   <Controller
                     name="key"
                     control={control}
@@ -279,7 +280,7 @@ export default function DashboardCmsPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="cms-group">Group</Label>
+                  <Label htmlFor="cms-group">{t.form.group}</Label>
                   <Controller
                     name="groupKey"
                     control={control}
@@ -291,12 +292,12 @@ export default function DashboardCmsPage() {
                         }}
                       >
                         <SelectTrigger id="cms-group" className="h-8 w-full">
-                          <SelectValue placeholder="Select group" />
+                          <SelectValue placeholder={t.form.selectGroup} />
                         </SelectTrigger>
                         <SelectContent>
                           {CMS_GROUP_OPTIONS.map((group) => (
                             <SelectItem key={group.value} value={group.value}>
-                              {group.label}
+                              {t.groups[group.value] ?? group.label}
                             </SelectItem>
                           ))}
                         </SelectContent>
@@ -314,7 +315,7 @@ export default function DashboardCmsPage() {
               {/* Labels TH / EN */}
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div className="space-y-1.5">
-                  <Label htmlFor="cms-label-th">Label (TH)</Label>
+                  <Label htmlFor="cms-label-th">{t.form.labelTh}</Label>
                   <Controller
                     name="labelTh"
                     control={control}
@@ -334,7 +335,7 @@ export default function DashboardCmsPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="cms-label-en">Label (EN)</Label>
+                  <Label htmlFor="cms-label-en">{t.form.labelEn}</Label>
                   <Controller
                     name="labelEn"
                     control={control}
@@ -356,7 +357,7 @@ export default function DashboardCmsPage() {
 
               {/* Content Type Selector */}
               <div className="space-y-1.5">
-                <Label>Content Type</Label>
+                <Label>{t.form.contentType}</Label>
                 <Controller
                   name="type"
                   control={control}
@@ -376,7 +377,7 @@ export default function DashboardCmsPage() {
                             className="cursor-pointer gap-1.5"
                           >
                             <Icon className="size-3.5" />
-                            <span>{option.label}</span>
+                            <span>{t.types[option.value] ?? option.label}</span>
                           </Button>
                         )
                       })}
@@ -388,7 +389,7 @@ export default function DashboardCmsPage() {
               {/* Conditional: URL for Link */}
               {watchedType === "link" && (
                 <div className="space-y-1.5">
-                  <Label htmlFor="cms-url">Destination URL</Label>
+                  <Label htmlFor="cms-url">{t.form.destinationUrl}</Label>
                   <Controller
                     name="url"
                     control={control}
@@ -411,7 +412,7 @@ export default function DashboardCmsPage() {
               {/* Conditional: Image Upload & URL for Img */}
               {watchedType === "img" && (
                 <div className="space-y-2">
-                  <Label htmlFor="cms-image">Image</Label>
+                  <Label htmlFor="cms-image">{t.form.image}</Label>
                   <Controller
                     name="image"
                     control={control}
@@ -452,7 +453,7 @@ export default function DashboardCmsPage() {
                             className="flex w-full cursor-pointer flex-col items-center justify-center gap-1.5 rounded-lg border border-dashed border-border bg-muted/20 py-6 text-xs text-muted-foreground transition-colors hover:border-primary/50 hover:bg-muted/40"
                           >
                             <Upload className="size-4" />
-                            <span>Click to upload image (max 5MB)</span>
+                            <span>{t.form.uploadHint}</span>
                           </button>
                         )}
 
@@ -465,7 +466,7 @@ export default function DashboardCmsPage() {
                                 : (field.value ?? "")
                             }
                             onChange={(e) => field.onChange(e.target.value)}
-                            placeholder="Or paste image URL..."
+                            placeholder={t.form.pasteImageUrl}
                             className="text-xs"
                           />
                           <Button
@@ -475,7 +476,7 @@ export default function DashboardCmsPage() {
                             onClick={() => fileInputRef.current?.click()}
                             className="shrink-0 cursor-pointer"
                           >
-                            Browse
+                            {a.browse}
                           </Button>
                         </div>
                       </div>
@@ -497,7 +498,7 @@ export default function DashboardCmsPage() {
                   disabled={isSubmitting}
                   className="cursor-pointer"
                 >
-                  Cancel
+                  <span>{a.cancel}</span>
                 </Button>
                 <Button
                   type="submit"
@@ -507,7 +508,7 @@ export default function DashboardCmsPage() {
                   {isSubmitting && (
                     <Loader2 className="size-3.5 animate-spin" />
                   )}
-                  <span>{editingItem ? "Save Changes" : "Create Key"}</span>
+                  <span>{editingItem ? a.saveChanges : t.createKey}</span>
                 </Button>
               </DialogFooter>
             </form>

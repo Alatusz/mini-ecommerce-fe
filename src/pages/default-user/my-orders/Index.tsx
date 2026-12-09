@@ -15,6 +15,7 @@ import {
   Star,
 } from "lucide-react"
 
+import { useLanguage } from "@/context/LanguageContext"
 import { useMyOrders, type OrderItem } from "./useHooks"
 import { OrderDetailsDialog } from "./common/OrderDetailsDialog"
 import { Button } from "@/components/ui/button"
@@ -59,6 +60,9 @@ const getStepNumber = (status: OrderItem["status"]): number => {
 }
 
 export default function MyOrdersPage() {
+  const { dict } = useLanguage()
+  const mo = dict.storefront.myOrders
+  const st = dict.shares.status
   const {
     orders,
     rawOrders,
@@ -144,11 +148,10 @@ export default function MyOrdersPage() {
       {/* ── Page Header ── */}
       <div className="border-b border-border/60 pb-5">
         <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-          คำสั่งซื้อของฉัน (My Orders)
+          {mo.title}
         </h1>
         <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
-          ติดตามสถานะพัสดุ ตรวจสอบประวัติการสั่งซื้อ
-          และจัดการรายการคำสั่งซื้อของคุณ
+          {mo.subtitle}
         </p>
       </div>
 
@@ -157,16 +160,16 @@ export default function MyOrdersPage() {
         {/* Status Filter Tabs */}
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
           {[
-            { key: "All", label: "ทั้งหมด", count: stats.all },
-            { key: "Pending", label: "รอตรวจสอบ", count: stats.pending },
+            { key: "All", label: mo.all, count: stats.all },
+            { key: "Pending", label: st.pending, count: stats.pending },
             {
               key: "Processing",
-              label: "กำลังเตรียมของ",
+              label: st.processing,
               count: stats.processing,
             },
-            { key: "Shipped", label: "ระหว่างจัดส่ง", count: stats.shipped },
-            { key: "Completed", label: "สำเร็จแล้ว", count: stats.completed },
-            { key: "Cancelled", label: "ยกเลิกแล้ว", count: stats.cancelled },
+            { key: "Shipped", label: st.shipped, count: stats.shipped },
+            { key: "Completed", label: st.completed, count: stats.completed },
+            { key: "Cancelled", label: st.cancelled, count: stats.cancelled },
           ].map((tab) => (
             <Button
               key={tab.key}
@@ -195,7 +198,7 @@ export default function MyOrdersPage() {
         <div className="relative w-full shrink-0 sm:w-64">
           <Search className="absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
           <Input
-            placeholder="ค้นหา #ORD หรือชื่อสินค้า..."
+            placeholder={mo.searchPlaceholder}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="h-8 bg-muted/20 pl-8 text-xs"
@@ -212,19 +215,15 @@ export default function MyOrdersPage() {
               <Package className="size-7" />
             </div>
             <h3 className="text-base font-bold text-foreground">
-              {rawOrders.length === 0
-                ? "คุณยังไม่มีประวัติการสั่งซื้อ"
-                : "ไม่พบคำสั่งซื้อที่ตรงกับเงื่อนไข"}
+              {rawOrders.length === 0 ? mo.emptyTitle : mo.emptyFilteredTitle}
             </h3>
             <p className="text-xs text-muted-foreground">
-              {rawOrders.length === 0
-                ? "เลือกชมสินค้าและเริ่มสั่งซื้อได้เลย จัดส่งรวดเร็วและปลอดภัยทุกรายการ"
-                : "ลองเปลี่ยนคำค้นหาหรือเลือกดูแท็บสถานะอื่น"}
+              {rawOrders.length === 0 ? mo.emptyDesc : mo.emptyFilteredDesc}
             </p>
             <div className="pt-2">
               <Link to="/products">
                 <Button size="sm" className="cursor-pointer gap-1.5 text-xs">
-                  <span>เลือกชมสินค้าเลย</span>
+                  <span>{mo.browseProducts}</span>
                   <ArrowRight className="size-3.5" />
                 </Button>
               </Link>

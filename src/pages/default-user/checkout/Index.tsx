@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom"
 import { ChevronRight, Loader2, ShoppingBag } from "lucide-react"
+import { useLanguage } from "@/context/LanguageContext"
 import { Button } from "@/components/ui/button"
 import { useCheckout } from "./useHooks"
 import { ShippingStep } from "./common/ShippingStep"
@@ -9,6 +10,8 @@ import { AddressDialog } from "./common/AddressDialog"
 import { OrderSuccessDialog } from "./common/OrderSuccessDialog"
 
 function CheckoutPage() {
+  const { dict } = useLanguage()
+  const c = dict.storefront.checkout
   const {
     currentStep,
     setCurrentStep,
@@ -57,7 +60,7 @@ function CheckoutPage() {
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <div className="flex flex-col items-center justify-center gap-3 py-24 text-muted-foreground">
           <Loader2 className="size-6 animate-spin" />
-          <p className="text-sm font-medium">Loading checkout...</p>
+          <p className="text-sm font-medium">{c.loading}</p>
         </div>
       </div>
     )
@@ -70,14 +73,14 @@ function CheckoutPage() {
           <ShoppingBag className="size-6" />
         </div>
         <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          Your cart is empty
+          {dict.storefront.cart.empty}
         </h1>
         <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-          Add products to your cart before proceeding to checkout.
+          {c.emptyDesc}
         </p>
         <Link to="/products" className="mt-6 inline-block">
           <Button className="h-11 px-6 rounded-xl cursor-pointer font-medium">
-            Browse Products
+            {c.browseProducts}
           </Button>
         </Link>
       </div>
@@ -102,7 +105,7 @@ function CheckoutPage() {
                   : "text-foreground hover:text-sky-600"
               }`}
             >
-              Shipping
+              {c.shipping}
             </button>
             <ChevronRight className="size-3.5 text-muted-foreground" />
             <button
@@ -117,7 +120,7 @@ function CheckoutPage() {
                   : "text-muted-foreground cursor-default"
               }`}
             >
-              Payment
+              {c.payment}
             </button>
           </nav>
 

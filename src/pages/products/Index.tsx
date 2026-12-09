@@ -7,6 +7,7 @@ import {
   Search,
 } from "lucide-react"
 
+import { useLanguage } from "@/context/LanguageContext"
 import ProductCard from "@/components/shares/ProductCard"
 import FilterSidebar from "./components/FilterSidebar"
 import {
@@ -47,6 +48,8 @@ const DEFAULT_PRICE_RANGE: [number, number] = [0, 100000]
 const ITEMS_PER_PAGE = 15
 
 function ProductListPage() {
+  const { dict } = useLanguage()
+  const p = dict.storefront.products
   const [searchParams, setSearchParams] = useSearchParams()
   const [priceRange, setPriceRange] =
     useState<[number, number]>(DEFAULT_PRICE_RANGE)
@@ -132,10 +135,12 @@ function ProductListPage() {
       {/* Breadcrumb Navigation */}
       <nav className="flex items-center gap-1.5 text-xs text-muted-foreground">
         <Link to="/" className="hover:text-foreground transition-colors">
-          Home
+          {dict.storefront.navbar.home}
         </Link>
         <ChevronRight className="size-3.5" />
-        <span className="text-foreground font-medium">Products</span>
+        <span className="text-foreground font-medium">
+          {dict.storefront.navbar.products}
+        </span>
       </nav>
 
       {/* Main Two-Column Layout */}
@@ -168,13 +173,13 @@ function ProductListPage() {
                         className="cursor-pointer gap-2"
                       >
                         <SlidersHorizontal className="size-3.5" />
-                        Filters
+                        {p.filters}
                       </Button>
                     }
                   />
                   <DrawerContent>
                     <DrawerHeader>
-                      <DrawerTitle>Filters</DrawerTitle>
+                      <DrawerTitle>{p.filters}</DrawerTitle>
                     </DrawerHeader>
                     <div className="max-h-[70vh] overflow-y-auto px-4 py-2">
                       <FilterSidebar
@@ -190,7 +195,7 @@ function ProductListPage() {
                       <DrawerClose
                         render={
                           <Button className="w-full cursor-pointer">
-                            View Results ({displayProducts.length})
+                            {p.viewResults} ({displayProducts.length})
                           </Button>
                         }
                       />
@@ -200,7 +205,7 @@ function ProductListPage() {
               </div>
 
               <div className="text-sm text-muted-foreground">
-                Products:{" "}
+                {p.productsCount}:{" "}
                 <span className="font-bold text-foreground">{totalCount}</span>
               </div>
             </div>
@@ -209,7 +214,7 @@ function ProductListPage() {
               <div className="relative w-44 sm:w-56">
                 <Search className="absolute left-2.5 top-2.5 size-3.5 text-muted-foreground" />
                 <Input
-                  placeholder="Search products..."
+                  placeholder={p.searchPlaceholder}
                   value={search}
                   onChange={(e) =>
                     updateParams({
@@ -226,13 +231,13 @@ function ProductListPage() {
                 onValueChange={(val) => setSortBy(val as SortOption)}
               >
                 <SelectTrigger className="h-9 min-w-36 text-xs cursor-pointer bg-background">
-                  <SelectValue placeholder="Sort by" />
+                  <SelectValue placeholder={p.sortBy} />
                 </SelectTrigger>
                 <SelectContent align="end">
-                  <SelectItem value="newest">Newest</SelectItem>
-                  <SelectItem value="price-asc">Price: Low to High</SelectItem>
-                  <SelectItem value="price-desc">Price: High to Low</SelectItem>
-                  <SelectItem value="name">Product Name</SelectItem>
+                  <SelectItem value="newest">{p.sortNewest}</SelectItem>
+                  <SelectItem value="price-asc">{p.sortPriceAsc}</SelectItem>
+                  <SelectItem value="price-desc">{p.sortPriceDesc}</SelectItem>
+                  <SelectItem value="name">{p.sortName}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -254,10 +259,10 @@ function ProductListPage() {
           ) : (
             <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed py-16 text-center">
               <p className="text-base font-semibold text-foreground">
-                ไม่พบสินค้าตามเงื่อนไขที่เลือก
+                {p.emptyTitle}
               </p>
               <p className="mt-1 text-xs text-muted-foreground">
-                ลองปรับช่วงราคา หมวดหมู่ หรือคำค้นหาใหม่
+                {p.emptyDesc}
               </p>
               <Button
                 variant="outline"
@@ -266,7 +271,7 @@ function ProductListPage() {
                 className="mt-4 gap-2 cursor-pointer"
               >
                 <RotateCcw className="size-3.5" />
-                รีเซ็ตตัวกรองทั้งหมด
+                {p.resetFilters}
               </Button>
             </div>
           )}
