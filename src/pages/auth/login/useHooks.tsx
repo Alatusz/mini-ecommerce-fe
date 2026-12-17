@@ -13,6 +13,11 @@ export const loginSchema = z.object({
 
 export type LoginFormValues = z.infer<typeof loginSchema>
 
+const DEMO_ACCOUNT = {
+  admin: { email: "alatusz.dev@gmail.com", password: "123456" },
+  customer: { email: "alatusz.user@gmail.com", password: "123456" },
+} as const
+
 export function useLogin() {
   const navigate = useNavigate()
   const location = useLocation()
@@ -25,6 +30,7 @@ export function useLogin() {
   const {
     control,
     register,
+    setValue,
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<LoginFormValues>({
@@ -34,6 +40,13 @@ export function useLogin() {
       password: "",
     },
   })
+
+  const handleFillDemo = (role: keyof typeof DEMO_ACCOUNT) => {
+    const account = DEMO_ACCOUNT[role]
+
+    setValue("email", account.email, { shouldValidate: true })
+    setValue("password", account.password, { shouldValidate: true })
+  }
 
   const onSubmit = async (data: LoginFormValues) => {
     try {
@@ -48,9 +61,7 @@ export function useLogin() {
       showToast.success("User logged in successfully")
       navigate(redirectTo, { replace: true })
     } catch (error: any) {
-      showToast.error(
-        error.response?.data?.message || "Failed to login user",
-      )
+      showToast.error(error.response?.data?.message || "Failed to login user")
     }
   }
 
@@ -60,5 +71,6 @@ export function useLogin() {
     handleSubmit: handleSubmit(onSubmit),
     errors,
     isSubmitting,
+    handleFillDemo,
   }
 }
